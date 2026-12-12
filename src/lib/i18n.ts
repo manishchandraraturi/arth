@@ -1,4 +1,5 @@
 import type { DocType, Lang } from './types';
+import type { ErrorCode } from './errors';
 
 export interface FaqItem {
   question: string;
@@ -466,3 +467,94 @@ export const COPY: Record<Lang, LandingCopy> = {
 export function getCopy(lang: Lang): LandingCopy {
   return COPY[lang] ?? COPY.en;
 }
+
+export const DISCLAIMER: Record<Lang, string> = {
+  en: 'Information, not legal advice. Arth highlights common risks and calculates numbers from your document, not legal conclusions.',
+  hi: 'यह जानकारी है, कानूनी सलाह नहीं। अर्थ आपके दस्तावेज़ से सामान्य जोखिम और संख्याएँ दिखाता है, कानूनी निष्कर्ष नहीं।',
+  kn: 'ಇದು ಮಾಹಿತಿ, ಕಾನೂನು ಸಲಹೆಯಲ್ಲ. ಅರ್ಥ್ ನಿಮ್ಮ ದಾಖಲೆಯಿಂದ ಸಾಮಾನ್ಯ ಅಪಾಯಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ತೋರಿಸುತ್ತದೆ, ಕಾನೂನು ತೀರ್ಮಾನಗಳನ್ನಲ್ಲ.',
+};
+
+export const RULE_MESSAGES: Record<Lang, Record<string, string>> = {
+  en: {
+    'RENT-01': 'Security deposit is high compared to monthly rent.',
+    'RENT-02': 'Lock-in period restricts when you can leave.',
+    'RENT-03': 'Notice period is longer than standard.',
+    'RENT-04': 'Annual rent hike is above typical levels.',
+    'RENT-05': 'Early exit penalty is costly or unclear.',
+    'RENT-06': 'No timeline is stated for refunding your deposit.',
+    'RENT-07': 'Deposit deductions are not itemised or are one-sided.',
+    'RENT-08': 'Landlord entry without prior notice is allowed.',
+    'MISS-01': 'Important terms are missing from this document.',
+  },
+  hi: {
+    'RENT-01': 'सिक्योरिटी डिपॉज़िट मासिक किराये की तुलना में अधिक है।',
+    'RENT-02': 'लॉक-इन अवधि आपके बाहर निकलने पर रोक लगाती है।',
+    'RENT-03': 'नोटिस अवधि सामान्य से अधिक लंबी है।',
+    'RENT-04': 'वार्षिक किराया वृद्धि सामान्य स्तर से अधिक है।',
+    'RENT-05': 'समय से पहले निकलने का जुर्माना महंगा या अस्पष्ट है।',
+    'RENT-06': 'डिपॉज़िट वापसी की समय-सीमा नहीं दी गई है।',
+    'RENT-07': 'डिपॉज़िट कटौती का विवरण नहीं है या एकतरफ़ा है।',
+    'RENT-08': 'बिना पूर्व सूचना के मकान मालिक का प्रवेश अनुमत है।',
+    'MISS-01': 'इस दस्तावेज़ में कुछ ज़रूरी शर्तें गायब हैं।',
+  },
+  kn: {
+    'RENT-01': 'ತಿಂಗಳ ಬಾಡಿಗೆಗೆ ಹೋಲಿಸಿದರೆ ಭದ್ರತಾ ಠೇವಣಿ ಹೆಚ್ಚಾಗಿದೆ.',
+    'RENT-02': 'ಲಾಕ್-ಇನ್ ಅವಧಿ ನೀವು ಮನೆ ಬಿಡುವುದನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತದೆ.',
+    'RENT-03': 'ನೋಟಿಸ್ ಅವಧಿ ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಉದ್ದವಾಗಿದೆ.',
+    'RENT-04': 'ವಾರ್ಷಿಕ ಬಾಡಿಗೆ ಹೆಚ್ಚಳವು ಸಾಮಾನ್ಯ ಮಟ್ಟಕ್ಕಿಂತ ಹೆಚ್ಚಿದೆ.',
+    'RENT-05': 'ಅವಧಿಗೆ ಮುನ್ನ ಬಿಡುವ ದಂಡ ದುಬಾರಿ ಅಥವಾ ಅಸ್ಪಷ್ಟವಾಗಿದೆ.',
+    'RENT-06': 'ಠೇವಣಿ ಮರುಪಾವತಿಗೆ ಯಾವುದೇ ಸಮಯದ ಮಿತಿ ನೀಡಿಲ್ಲ.',
+    'RENT-07': 'ಠೇವಣಿ ಕಡಿತಗಳನ್ನು ವಿವರಿಸಲಾಗಿಲ್ಲ ಅಥವಾ ಏಕಪಕ್ಷೀಯವಾಗಿದೆ.',
+    'RENT-08': 'ಮುಂಚಿತ ಸೂಚನೆ ಇಲ್ಲದೆ ಮಾಲೀಕರು ಪ್ರವೇಶಿಸಲು ಅನುಮತಿ ಇದೆ.',
+    'MISS-01': 'ಈ ದಾಖಲೆಯಲ್ಲಿ ಕೆಲವು ಪ್ರಮುಖ ನಿಯಮಗಳು ಕಾಣೆಯಾಗಿವೆ.',
+  },
+};
+
+export const API_ERROR_MESSAGES: Record<Lang, Record<ErrorCode, string>> = {
+  en: {
+    INVALID_FILE: 'Please upload a valid PDF or up to 6 JPG/PNG/WEBP images.',
+    INVALID_INPUT: 'Please check your input and try again.',
+    FILE_TOO_LARGE: 'Total upload size exceeds 4 MB.',
+    UNREADABLE_DOCUMENT:
+      'This document could not be read. Please upload a clearer photo or PDF.',
+    RATE_LIMITED: 'Too many requests right now. Please try again in an hour.',
+    DAILY_CAP: 'Daily limit reached. Try the sample or come back tomorrow.',
+    LLM_QUOTA: 'Our reading service is busy right now. Please try again in a minute.',
+    LLM_FAILED: 'Could not reach the reading service. Please try again.',
+    LLM_BAD_OUTPUT: 'The reading service returned an unexpected format. Please try again.',
+    NOT_CONFIGURED: 'Reading is not set up on this server yet.',
+    INTERNAL: 'Something went wrong while reading your document.',
+  },
+  hi: {
+    INVALID_FILE: 'कृपया मान्य PDF या अधिकतम 6 JPG/PNG/WEBP फ़ोटो अपलोड करें।',
+    INVALID_INPUT: 'कृपया अपना इनपुट जांचें और पुनः प्रयास करें।',
+    FILE_TOO_LARGE: 'कुल फ़ाइल आकार 4 MB से अधिक है।',
+    UNREADABLE_DOCUMENT: 'यह दस्तावेज़ पढ़ा नहीं जा सका। कृपया साफ़ फ़ोटो या PDF अपलोड करें।',
+    RATE_LIMITED: 'अभी बहुत अधिक अनुरोध हैं। कृपया एक घंटे बाद प्रयास करें।',
+    DAILY_CAP: 'दैनिक सीमा पूरी हो गई है। सैंपल आज़माएँ या कल वापस आएँ।',
+    LLM_QUOTA: 'हमारी सेवा अभी व्यस्त है। कृपया एक मिनट बाद प्रयास करें।',
+    LLM_FAILED: 'सेवा से संपर्क नहीं हो सका। कृपया पुनः प्रयास करें।',
+    LLM_BAD_OUTPUT: 'सेवा से अप्रत्याशित उत्तर मिला। कृपया पुनः प्रयास करें।',
+    NOT_CONFIGURED: 'इस सर्वर पर दस्तावेज़ पढ़ना अभी सेटअप नहीं है।',
+    INTERNAL: 'दस्तावेज़ पढ़ते समय कुछ गलत हो गया।',
+  },
+  kn: {
+    INVALID_FILE: 'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ PDF ಅಥವಾ ಗರಿಷ್ಠ 6 JPG/PNG/WEBP ಚಿತ್ರಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
+    INVALID_INPUT: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇನ್‌ಪುಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    FILE_TOO_LARGE: 'ಒಟ್ಟು ಫೈಲ್ ಗಾತ್ರ 4 MB ಮೀರಿದೆ.',
+    UNREADABLE_DOCUMENT: 'ಈ ದಾಖಲೆಯನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ಪಷ್ಟವಾದ ಫೋಟೋ ಅಥವಾ PDF ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
+    RATE_LIMITED: 'ಈಗ ತುಂಬಾ ವಿನಂತಿಗಳಿವೆ. ದಯವಿಟ್ಟು ಒಂದು ಗಂಟೆಯ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.',
+    DAILY_CAP: 'ದೈನಂದಿನ ಮಿತಿ ತಲುಪಿದೆ. ಮಾದರಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ನಾಳೆ ಬನ್ನಿ.',
+    LLM_QUOTA: 'ನಮ್ಮ ಸೇವೆ ಈಗ ಕಾರ್ಯನಿರತವಾಗಿದೆ. ದಯವಿಟ್ಟು ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    LLM_FAILED: 'ಸೇವೆಯನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    LLM_BAD_OUTPUT: 'ಸೇವೆಯಿಂದ ಅನಿರೀಕ್ಷಿತ ಉತ್ತರ ಬಂದಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    NOT_CONFIGURED: 'ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಓದುವ ಸೌಲಭ್ಯ ಇನ್ನೂ ಸಿದ್ಧವಾಗಿಲ್ಲ.',
+    INTERNAL: 'ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಓದುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.',
+  },
+};
+
+export const ANALYSE_STATUS_MESSAGES: Record<Lang, readonly string[]> = {
+  en: ['Reading your pages…', 'Finding the clauses…', 'Checking the numbers…'],
+  hi: ['आपके पेज पढ़े जा रहे हैं…', 'क्लॉज़ खोजे जा रहे हैं…', 'संख्याएँ जांची जा रही हैं…'],
+  kn: ['ನಿಮ್ಮ ಪುಟಗಳನ್ನು ಓದಲಾಗುತ್ತಿದೆ…', 'ನಿಯಮಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…', 'ಸಂಖ್ಯೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…'],
+};

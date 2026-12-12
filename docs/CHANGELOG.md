@@ -19,6 +19,15 @@
 - lint/typecheck/test/build: PASS (counts), screenshots in evidence/Pn/
 ```
 
+## [Phase P2 — Analysis Core] — 2026-12-12 — tag p2
+### Added
+- `src/lib/llm/*` (`schema.ts`, `prompts.ts`, `verify-quotes.ts`, `gemini.ts`) using `@google/genai` 3.9.0.
+- `src/lib/server/*` (`validate-upload.ts` with MIME + magic-byte checks, `quota.ts` with SHA-256 IP + Upstash/in-memory caps, `log.ts` content-free logger).
+- `src/app/api/analyze/route.ts` (`POST /api/analyze`, `maxDuration = 120`, `Cache-Control: no-store`).
+- `src/lib/client/compress-image.ts` (1800 px, JPEG 0.82), `src/lib/client/session.ts` (`arth:result:v1` + content-hash cache), `UploadBox` wired to `/api/analyze`, temporary `/result` preview.
+### Evidence
+- lint/typecheck/test/build: PASS (45/45 unit tests across 7 files).
+
 ## [Phase P1 — Design System & Landing] — 2026-12-12 — tag p1
 ### Added
 - `src/app/globals.css` `@theme` design tokens, `.dots`, `.edge-frame`, `.tabular-nums`, and `prefers-reduced-motion` rules; `next/font/google` fonts (`Inter_Tight`, `JetBrains_Mono`, `Noto_Sans_Devanagari`, `Noto_Sans_Kannada`) in `src/app/layout.tsx`.

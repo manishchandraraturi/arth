@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
 import { isGeminiConfigured } from '@/lib/env';
-import { ERROR_HTTP_STATUS, err, type Result } from '@/lib/errors';
+import { ERROR_HTTP_STATUS, err, ok, type Result } from '@/lib/errors';
+import { DISCLAIMER } from '@/lib/i18n';
 import {
   analyzeDocument,
   type AnalyzeDocumentInput,
 } from '@/lib/llm/gemini';
+import { evaluateRules } from '@/lib/rules';
+import { calculateRental } from '@/lib/calc/rental';
 import { logApiEvent } from '@/lib/server/log';
 import {
   checkAndIncrementQuota,
@@ -14,7 +17,7 @@ import {
   validateUpload,
   type RawUploadFile,
 } from '@/lib/server/validate-upload';
-import type { AnalysisCore } from '@/lib/types';
+import type { AnalysisCore, AnalysisResult } from '@/lib/types';
 
 export const maxDuration = 120;
 
@@ -113,13 +116,31 @@ export async function handleAnalyzeRequest(
       return jsonNoStore(result, ERROR_HTTP_STATUS[result.error.code]);
     }
 
+    const core = result.data;
+    const rules = evaluateRules({
+      docType: core.docType,
+      facts: core.facts,
+      clauses: core.clauses,
+      missing: core.missing,
+      scamSignals: core.scamSignals,
+    });
+    const calculators =
+      core.docType === 'rental_agreement' ? calculateRental(core.facts) : [];
+
+    const fullResult: AnalysisResult = {
+      ...core,
+      rules,
+      calculators,
+      disclaimer: DISCLAIMER[validated.data.lang],
+    };
+
     logApiEvent({
       route,
       code: 'OK',
       ms: Date.now() - start,
-      docType: result.data.docType,
+      docType: fullResult.docType,
     });
-    return jsonNoStore(result, 200);
+    return jsonNoStore(ok(fullResult), 200);
   } catch {
     const response = err(
       'INTERNAL',

@@ -300,6 +300,8 @@ describe('P2b POST /api/analyze route', () => {
     expect(body.ok).toBe(true);
     expect(body.data).toHaveProperty('docType');
     expect(body.data).toHaveProperty('clauses');
-    expect(body.data).not.toHaveProperty('rules');
+    expect(body.data).toHaveProperty('rules');
+    expect(body.data).toHaveProperty('calculators');
+    expect(body.data).toHaveProperty('disclaimer');
   });
 });

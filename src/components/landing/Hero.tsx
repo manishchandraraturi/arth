@@ -43,7 +43,7 @@ export function Hero({ lang, onLangChange, onFeedbackClick }: HeroProps) {
                   {copy.hero.paragraphHighlight}
                 </span>
               </p>
-              <UploadBox lang={lang} />
+              <UploadBox lang={lang} docTypeHint={docTypeHint} />
               <DocTypeChips
                 lang={lang}
                 value={docTypeHint}
@@ -68,7 +68,7 @@ export function Hero({ lang, onLangChange, onFeedbackClick }: HeroProps) {
 
               <div className="lg:pl-4 lg:pr-6 flex items-start justify-between gap-4">
                 <div className="w-full max-w-[560px] flex flex-col gap-3">
-                  <UploadBox lang={lang} />
+                  <UploadBox lang={lang} docTypeHint={docTypeHint} />
                   <DocTypeChips
                     lang={lang}
                     value={docTypeHint}

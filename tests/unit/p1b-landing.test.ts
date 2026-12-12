@@ -2,7 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+}));
 import { validateSelectedFiles } from '@/components/landing/UploadBox';
 import { Hero } from '@/components/landing/Hero';
 import { COPY } from '@/lib/i18n';

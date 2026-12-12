@@ -65,20 +65,20 @@ Goal: a real document goes in, validated structured data comes out.
 - [x] `/api/analyze` returns `AnalysisCore` (API.md §2 phase note); `maxDuration = 120`; `NOT_CONFIGURED` when no key (`src/app/api/analyze/route.ts`)
 - [x] Unit/route tests (mocked wrapper): success, each error code, injection text does not change output shape (`tests/unit/p2b-analyze-route.test.ts` 8/8)
 **Slice P2c — client wiring**
-- [ ] `client/compress-image.ts` (1800 px, JPEG 0.82), `client/session.ts` (`arth:result:v1`, content-hash cache)
-- [ ] UploadBox "Analyse document" enabled: calls the route, shows cycling status text (no percentages), maps all error codes to friendly messages + "Try a sample" placeholder hidden until P5
-- [ ] Temporary `/result` page (label "P2 preview") showing docType, summary, clause count, extracted-text length from the real response
+- [x] `client/compress-image.ts` (1800 px, JPEG 0.82), `client/session.ts` (`arth:result:v1`, content-hash cache) (`src/lib/client/*.ts`, `tests/unit/p3ab-rules-calc.test.ts`)
+- [x] UploadBox "Analyse document" enabled: calls the route, shows cycling status text (no percentages), maps all error codes to friendly messages + "Try a sample" placeholder hidden until P5 (`src/components/landing/UploadBox.tsx`)
+- [x] Temporary `/result` page (label "P2 preview") showing docType, summary, clause count, extracted-text length from the real response (`src/app/result/page.tsx`)
 **Done when:** a real PDF and a real phone photo each return a valid `AnalysisCore`; missing key shows the honest message.
 **Checks:** upload the two fixtures as pasted text; upload one real photo; screenshot the preview; remove the key and confirm `NOT_CONFIGURED`.
 
 ## P3 — Verdict & Results (F-03…F-07 rental) — DEMO CUT LINE
 Goal: the full core flow works end to end for rental agreements.
 **Slice P3a — rules**
-- [ ] `rules/` (rental, other, MISS-01, `score.ts`) exactly per ARCHITECTURE §5; rule messages in `i18n.ts` (en/hi/kn)
-- [ ] Unit tests: every RENT rule at below/at/above each threshold; null inputs; cap 100; verdict boundaries 29/30/59/60
+- [x] `rules/` (rental, other, MISS-01, `score.ts`) exactly per ARCHITECTURE §5; rule messages in `i18n.ts` (en/hi/kn) (`src/lib/rules/*.ts`, `src/lib/i18n.ts`)
+- [x] Unit tests: every RENT rule at below/at/above each threshold; null inputs; cap 100; verdict boundaries 29/30/59/60 (`tests/unit/p3ab-rules-calc.test.ts`)
 **Slice P3b — calculators + full result**
-- [ ] `calc/format.ts` (`formatINR`), `calc/rental.ts` per ARCHITECTURE §6; unit tests incl. all `exitPenaltyType`s
-- [ ] Route returns full `AnalysisResult` (`rules`, `calculators`, fixed `disclaimer`); update route tests
+- [x] `calc/format.ts` (`formatINR`), `calc/rental.ts` per ARCHITECTURE §6; unit tests incl. all `exitPenaltyType`s (`src/lib/calc/*.ts`, `tests/unit/p3ab-rules-calc.test.ts`)
+- [x] Route returns full `AnalysisResult` (`rules`, `calculators`, fixed `disclaimer`); update route tests (`src/app/api/analyze/route.ts`, `tests/unit/p2b-analyze-route.test.ts`)
 **Slice P3c — Result page**
 - [ ] VerdictCard, KeyTermsCard, RedFlagList (quote block, not-verified badge), MissingList, CalculatorPanel (slider, default month 4), skeleton/empty/error states; redirect to `/` without a result
 - [ ] Remove the "P2 preview" label/page content
