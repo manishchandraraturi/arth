@@ -19,6 +19,16 @@
 - lint/typecheck/test/build: PASS (counts), screenshots in evidence/Pn/
 ```
 
+## [Phase P6 — Hardening & Launch] — 2026-12-12 — tag p6
+### Added
+- `tests/eval/run-eval.ts` golden evaluation runner (`npm run eval`).
+- Security response headers in `next.config.ts` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy`) and `tests/unit/p6-security.test.ts` (4 tests).
+- `playwright.config.ts` and `tests/e2e/smoke.spec.ts` (`375×812` mobile smoke test).
+### Known issues
+- Live `npm run eval` (`P6a`) and `capture-sample.ts` (`F-20`) require `GEMINI_API_KEY` in `.env.local`.
+### Evidence
+- lint/typecheck/test/build: PASS (69/69 unit tests across 11 files); `npm audit --omit=dev`: 0 vulnerabilities.
+
 ## [Phase P5 — Packs & Extras] — 2026-12-12 — tag p5
 ### Added
 - `src/lib/rules/{job,loan,insurance,tnc}.ts` and `src/lib/calc/{loan,job,subscription}.ts` (`F-07`, `F-16`, `F-21`).

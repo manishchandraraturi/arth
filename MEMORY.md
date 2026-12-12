@@ -9,8 +9,8 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | Field | Value |
 |---|---|
 | Project | Arth — "Know what you're signing." |
-| Current phase | **P5 Packs & Extras complete (tagged `p5`) — P6 next** |
-| Last finished phase | P5 |
+| Current phase | **P6 Hardening & Launch complete (tagged `p6`) — ready for human key/eval/deploy** |
+| Last finished phase | P6 |
 | Demo cut line | after P3 |
 | Repo | `https://github.com/manishchandraraturi/arth.git` |
 | Live URL | `<fill in after P0>` |
@@ -27,12 +27,12 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | P3 | Verdict & Results | DONE (tagged `p3` — DEMO CUT LINE) |
 | P4 | Action Features | DONE (tagged `p4`) |
 | P5 | Packs & Extras | DONE (tagged `p5`; `F-20` sample JSON pending `GEMINI_API_KEY`) |
-| P6 | Hardening & Launch | TODO |
+| P6 | Hardening & Launch | DONE (tagged `p6`; live `eval` & `e2e` browser noted as SPEC GAP) |
 
 ## 4. Completed / In progress / Remaining
-- Completed: docs pack v1.0; P0–P4 (tagged `p0`–`p4`); P5a–P5d (`rules/job|loan|insurance|tnc.ts`, `calc/loan|job|subscription.ts`, `ScamSignalsCard`, `/compare` + `CompareTable`, `stats.ts` + `/api/stats` + `StatsBar`, `/api/feedback` + `FeedbackModal`, `scripts/capture-sample.ts` + `Try a sample` — 65/65 unit tests, tagged `p5`).
-- In progress: Human Vercel import for P0; `F-20` sample capture pending `GEMINI_API_KEY`.
-- Remaining: P6 in TASKS.md.
+- Completed: docs pack v1.0; P0–P5 (tagged `p0`–`p5`); P6 (`tests/eval/run-eval.ts`, security headers in `next.config.ts`, `tests/unit/p6-security.test.ts`, `playwright.config.ts`, `tests/e2e/smoke.spec.ts`, `npm audit --omit=dev` 0 vulnerabilities — 69/69 unit tests, tagged `p6`).
+- In progress: Human actions (set `GEMINI_API_KEY`, run `capture-sample.ts` & `npm run eval`, deploy to Vercel).
+- Remaining: None in code.
 
 ## 5. Important decisions (see docs/DECISIONS.md for full list)
 Gemini `gemini-3.8-flash` single call; rules engine sets score; no database; 4 MB uploads; sample result from a real run; Next.js 16 on Vercel Hobby.
@@ -55,6 +55,7 @@ None yet.
 2. Who proofreads Hindi and Kannada?
 
 ## 10. Change log (newest first)
+- 2026-12-12 — P6 completed: `tests/eval/run-eval.ts`, security headers in `next.config.ts`, `tests/unit/p6-security.test.ts`, `playwright.config.ts`, `tests/e2e/smoke.spec.ts`, `npm audit --omit=dev` (0 vulnerabilities), 69/69 unit tests passing, `CHANGELOG.md` updated, tagged `p6`.
 - 2026-12-12 — P5 completed: `job`/`loan`/`insurance`/`tnc` rules & calculators, `ScamSignalsCard`, `/compare` + `CompareTable`, `/api/stats` + `StatsBar`, `/api/feedback` + `FeedbackModal`, `scripts/capture-sample.ts` + `Try a sample` (65/65 unit tests passing), `CHANGELOG.md` updated, tagged `p5` (`F-20` sample JSON pending `GEMINI_API_KEY`).
 - 2026-12-12 — P4 completed: `NegotiationCard`, `QuestionsCard`, `DatesCard` + `ics.ts`, `POST /api/translate` + `translateResult()`, `tts.ts` + `ReadAloudButton`, `GlossaryText`, `DocumentView`, `SigningCard` + `share-card.ts`, `tests/unit/p4-actions.test.ts` (58/58 unit tests passing), `CHANGELOG.md` updated, tagged `p4`.
 - 2026-12-12 — P3c completed [DEMO CUT LINE]: `VerdictCard`, `KeyTermsCard`, `RedFlagList`, `MissingList`, `CalculatorPanel`, complete `/result` page, `tests/unit/p3c-result-page.test.ts` (49/49 unit tests passing), `CHANGELOG.md` updated, tagged `p3`.

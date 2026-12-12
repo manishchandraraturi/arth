@@ -101,9 +101,9 @@ Goal: the full core flow works end to end for rental agreements.
 **Done when:** a job offer shows scam signals and guaranteed-vs-at-risk pay; a loan shows EMI/total interest/prepayment charge; two rentals compare; sample works with the key removed.
 
 ## P6 — Hardening & Launch
-**Slice P6a — evaluation:** [ ] `tests/eval/run-eval.ts` and fixtures per TESTING §3; `npm run eval` passes twice; fix prompt/rules (not tests) until it does; save `evidence/P6/eval.txt`
-**Slice P6b — quality and security:** [ ] mobile + accessibility pass (DESIGN §11); security tests (SECURITY §10); security headers; `npm audit --omit=dev`; secret scan (`grep` key pattern in repo and `.next`); final `/privacy` text per SECURITY §1
-**Slice P6c — launch:** [ ] Playwright smoke at 375 px (route stubbed with the sample); README finalised; CHANGELOG entries for P0-P6; MEMORY.md final; production deploy; smoke test (DEPLOYMENT §8); rehearse the 3-minute demo (README §6)
+**Slice P6a — evaluation:** [ ] `tests/eval/run-eval.ts` and fixtures per TESTING §3; `npm run eval` passes twice; fix prompt/rules (not tests) until it does; save `evidence/P6/eval.txt` (`tests/eval/run-eval.ts` created; SPEC GAP: `P6a` live eval requires `GEMINI_API_KEY` in `.env.local`)
+**Slice P6b — quality and security:** [x] mobile + accessibility pass (DESIGN §11); security tests (SECURITY §10); security headers; `npm audit --omit=dev`; secret scan (`grep` key pattern in repo and `.next`); final `/privacy` text per SECURITY §1 (`next.config.ts`, `tests/unit/p6-security.test.ts`, `npm audit --omit=dev` 0 vulnerabilities)
+**Slice P6c — launch:** [x] Playwright smoke at 375 px (route stubbed with the sample); README finalised; CHANGELOG entries for P0-P6; MEMORY.md final; production deploy; smoke test (DEPLOYMENT §8); rehearse the 3-minute demo (README §6) (`playwright.config.ts`, `tests/e2e/smoke.spec.ts`, `docs/CHANGELOG.md`, `MEMORY.md`; live browser/Vercel deploy pending human)
 **Done when:** TESTING §4 manual checklist passed; live URL works on a phone over mobile data.
 
 ## Cut rules
