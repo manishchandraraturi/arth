@@ -44,9 +44,9 @@ Goal: the Landing page looks like the references with the Arth logo and a real u
 - [x] `ui/`: Button (link/solid/ghost + states), Card, Tag (severity), Field, Modal, Skeleton, Toast (`src/components/ui/*.tsx`, `tests/unit/p1a-ui-kit.test.ts`)
 - [x] `layout/`: DotTexture, GridFrame, LogoMark (rotating; reduced-motion static), `public/brand/arth-logo.svg` (`src/components/layout/*.tsx`, `tests/unit/p1a-ui-kit.test.ts`)
 **Slice P1b — landing**
-- [ ] `i18n.ts` skeleton with `en/hi/kn` UI strings used on Landing; `LanguageSwitch`
-- [ ] Navbar, Hero (grid per DESIGN §6: label, logo spot, upload spot, scroll down, H1, paragraph), UploadBox (all visual states; file picker + drag-drop + camera input + paste text work locally; "Analyse document" is **disabled with an honest tooltip** until P2), DocTypeChips
-- [ ] HowItWorks (dark, edge frame), Faq (with disclaimer + honest privacy answer), Footer, `/privacy`, `not-found`
+- [x] `i18n.ts` skeleton with `en/hi/kn` UI strings used on Landing; `LanguageSwitch` (`src/lib/i18n.ts`, `src/components/layout/LanguageSwitch.tsx`, `tests/unit/p1b-landing.test.ts`)
+- [x] Navbar, Hero (grid per DESIGN §6: label, logo spot, upload spot, scroll down, H1, paragraph), UploadBox (all visual states; file picker + drag-drop + camera input + paste text work locally; "Analyse document" is **disabled with an honest tooltip** until P2), DocTypeChips (`src/components/landing/Hero.tsx`, `UploadBox.tsx`, `DocTypeChips.tsx`, `tests/unit/p1b-landing.test.ts`)
+- [x] HowItWorks (dark, edge frame), Faq (with disclaimer + honest privacy answer), Footer, `/privacy`, `not-found` (`src/components/landing/HowItWorks.tsx`, `Faq.tsx`, `src/components/layout/Footer.tsx`, `src/app/privacy/page.tsx`, `src/app/not-found.tsx`)
 **Slice P1c — responsive + fidelity**
 - [ ] Screenshots at 375, 768, 1280, 1440 vs `docs/reference/ref-1`, `ref-2`
 - [ ] Tick every item in DESIGN §14 that applies

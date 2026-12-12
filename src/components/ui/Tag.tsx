@@ -3,7 +3,7 @@ import type { Severity } from '@/lib/types';
 
 export interface TagProps {
   severity?: Severity;
-  children: ReactNode;
+  children?: ReactNode;
   className?: string;
 }
 

@@ -25,30 +25,30 @@ function collectComponentFiles(dir: string): string[] {
 describe('P1a UI kit', () => {
   it('renders Button variants and states', () => {
     const linkHtml = renderToStaticMarkup(
-      React.createElement(Button, { variant: 'link', children: 'CHOOSE FILE' }),
+      React.createElement(Button, { variant: 'link' }, 'CHOOSE FILE'),
     );
     expect(linkHtml).toContain('•');
     expect(linkHtml).toContain('CHOOSE FILE');
 
     const solidHtml = renderToStaticMarkup(
-      React.createElement(Button, { variant: 'solid', children: 'Analyse' }),
+      React.createElement(Button, { variant: 'solid' }, 'Analyse'),
     );
     expect(solidHtml).toContain('bg-ink');
     expect(solidHtml).toContain('Analyse');
 
     const ghostHtml = renderToStaticMarkup(
-      React.createElement(Button, { variant: 'ghost', children: 'Cancel' }),
+      React.createElement(Button, { variant: 'ghost' }, 'Cancel'),
     );
     expect(ghostHtml).toContain('border-ink');
 
     const disabledHtml = renderToStaticMarkup(
-      React.createElement(Button, { disabled: true, children: 'Disabled' }),
+      React.createElement(Button, { disabled: true }, 'Disabled'),
     );
     expect(disabledHtml).toContain('disabled=""');
     expect(disabledHtml).toContain('opacity-50');
 
     const loadingHtml = renderToStaticMarkup(
-      React.createElement(Button, { loading: true, children: 'Submit' }),
+      React.createElement(Button, { loading: true }, 'Submit'),
     );
     expect(loadingHtml).toContain('aria-busy="true"');
     expect(loadingHtml).toContain('…');
@@ -56,19 +56,19 @@ describe('P1a UI kit', () => {
 
   it('renders Tag severities with icon + text (never colour alone)', () => {
     const riskHtml = renderToStaticMarkup(
-      React.createElement(Tag, { severity: 'risk', children: 'RISK' }),
+      React.createElement(Tag, { severity: 'risk' }, 'RISK'),
     );
     expect(riskHtml).toContain('▲');
     expect(riskHtml).toContain('RISK');
 
     const cautionHtml = renderToStaticMarkup(
-      React.createElement(Tag, { severity: 'caution', children: 'CAUTION' }),
+      React.createElement(Tag, { severity: 'caution' }, 'CAUTION'),
     );
     expect(cautionHtml).toContain('◆');
     expect(cautionHtml).toContain('CAUTION');
 
     const infoHtml = renderToStaticMarkup(
-      React.createElement(Tag, { severity: 'info', children: 'INFO' }),
+      React.createElement(Tag, { severity: 'info' }, 'INFO'),
     );
     expect(infoHtml).toContain('●');
     expect(infoHtml).toContain('INFO');

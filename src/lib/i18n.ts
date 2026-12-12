@@ -1,0 +1,468 @@
+import type { DocType, Lang } from './types';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface LandingCopy {
+  nav: {
+    documents: string;
+    howItWorks: string;
+    feedback: string;
+    privacy: string;
+    feedbackNoticeTitle: string;
+    feedbackNoticeBody: string;
+    close: string;
+  };
+  hero: {
+    labelLine1: string;
+    labelLine2: string;
+    scrollDown: string;
+    headline: string;
+    paragraphPrefix: string;
+    paragraphHighlight: string;
+  };
+  upload: {
+    dropLabel: string;
+    dragOverLabel: string;
+    title: string;
+    chooseFile: string;
+    useCamera: string;
+    pasteText: string;
+    hidePasteText: string;
+    pastePlaceholder: string;
+    note: string;
+    remove: string;
+    analyseButton: string;
+    analyseDisabledTooltip: string;
+    errors: {
+      invalidType: string;
+      tooManyImages: string;
+      mixedPdfAndImages: string;
+      multiplePdfs: string;
+      tooLarge: string;
+    };
+  };
+  docTypes: Record<'auto' | DocType, string>;
+  howItWorks: {
+    headingPrefix: string;
+    headingAccent: string;
+    steps: {
+      title: string;
+      body: string;
+    }[];
+  };
+  faq: {
+    heading: string;
+    items: FaqItem[];
+  };
+  footer: {
+    disclaimer: string;
+  };
+  privacy: {
+    title: string;
+    intro: string;
+    sections: {
+      heading: string;
+      body: string;
+    }[];
+    backHome: string;
+  };
+  notFound: {
+    title: string;
+    body: string;
+    backHome: string;
+  };
+}
+
+export const COPY: Record<Lang, LandingCopy> = {
+  en: {
+    nav: {
+      documents: 'DOCUMENTS',
+      howItWorks: 'HOW IT WORKS',
+      feedback: 'FEEDBACK',
+      privacy: 'PRIVACY',
+      feedbackNoticeTitle: 'Feedback',
+      feedbackNoticeBody: 'Feedback is added in Phase 5.',
+      close: 'CLOSE',
+    },
+    hero: {
+      labelLine1: 'READ BEFORE',
+      labelLine2: 'YOU SIGN',
+      scrollDown: 'SCROLL DOWN',
+      headline: "Know what you're signing.",
+      paragraphPrefix:
+        'Arth reads your rental agreement, job offer or loan, flags what is risky, and tells you what to say — ',
+      paragraphHighlight: 'what it really costs you.',
+    },
+    upload: {
+      dropLabel: 'DROP PDF OR PHOTO',
+      dragOverLabel: 'RELEASE TO ADD',
+      title: 'Upload your document',
+      chooseFile: 'CHOOSE FILE',
+      useCamera: 'USE CAMERA',
+      pasteText: 'PASTE TEXT',
+      hidePasteText: 'HIDE TEXT',
+      pastePlaceholder: 'Paste your agreement or offer text here…',
+      note: 'PDF, JPG, PNG, WEBP · up to 4 MB · not stored by Arth',
+      remove: 'REMOVE',
+      analyseButton: 'Analyse document',
+      analyseDisabledTooltip: 'Reading is added in the next phase',
+      errors: {
+        invalidType:
+          'Unsupported file type. Please upload a PDF, JPG, PNG, or WEBP file.',
+        tooManyImages: 'You can upload up to 6 images at once.',
+        mixedPdfAndImages:
+          'Please upload either 1 PDF or up to 6 images, not both together.',
+        multiplePdfs: 'Please upload only 1 PDF at a time.',
+        tooLarge: 'Total file size exceeds 4 MB.',
+      },
+    },
+    docTypes: {
+      auto: 'Auto-detect',
+      rental_agreement: 'Rental',
+      job_offer: 'Job offer',
+      loan_agreement: 'Loan',
+      insurance_policy: 'Insurance',
+      terms_conditions: 'Terms',
+      other: 'Other',
+    },
+    howItWorks: {
+      headingPrefix: 'How it ',
+      headingAccent: 'works',
+      steps: [
+        {
+          title: 'Upload',
+          body: 'Drop a photo or PDF of your rental agreement, job offer, loan or policy. We read it in seconds.',
+        },
+        {
+          title: 'Understand',
+          body: 'Every risky clause is quoted from your own document. The maths is done by code, not guessed by AI.',
+        },
+        {
+          title: 'Act',
+          body: 'Get a verdict, the cost of leaving, questions to ask and a ready message to send, in English, Hindi or Kannada.',
+        },
+      ],
+    },
+    faq: {
+      heading: 'Questions',
+      items: [
+        {
+          question: 'Is this legal advice?',
+          answer:
+            'Information, not legal advice. Arth highlights common risks and calculates numbers from your document, but it is not a lawyer and does not give legal conclusions.',
+        },
+        {
+          question: 'What happens to my document?',
+          answer:
+            "Your document is sent to Google's Gemini API so it can be read. Arth does not store your document, its text, or your results on its servers. Results stay in your browser tab until you close it.",
+        },
+        {
+          question: 'Does Google use my document to train AI?',
+          answer:
+            "On Google's free API tier, Google may use submitted content to improve its products. When Arth runs on a paid tier, Google states content is not used that way.",
+        },
+        {
+          question: 'Should I upload my Aadhaar, PAN, or passport?',
+          answer:
+            'Please do not upload ID pages (Aadhaar, PAN, passport). Arth does not need them.',
+        },
+        {
+          question: 'Which languages and documents are supported?',
+          answer:
+            'Arth supports rental agreements, job offers, loan agreements, insurance policies, and app terms & conditions in English, Hindi, and Kannada.',
+        },
+      ],
+    },
+    footer: {
+      disclaimer: 'Information, not legal advice.',
+    },
+    privacy: {
+      title: 'Privacy',
+      intro:
+        'Arth is built to read your document and immediately forget it. Here is what happens when you upload a file.',
+      sections: [
+        {
+          heading: '1. How your document is read',
+          body: "Your document is sent to Google's Gemini API so it can be read. Arth does not store your document, its text, or your results on its servers. Results stay in your browser tab until you close it.",
+        },
+        {
+          heading: '2. Gemini API tier',
+          body: "On Google's free API tier, Google may use submitted content to improve its products. When Arth runs on a paid tier, Google states content is not used that way.",
+        },
+        {
+          heading: '3. What not to upload',
+          body: 'Please do not upload ID pages (Aadhaar, PAN, passport). Arth does not need them.',
+        },
+      ],
+      backHome: 'Back to home',
+    },
+    notFound: {
+      title: 'Page not found',
+      body: 'The page you are looking for does not exist.',
+      backHome: 'Back to home',
+    },
+  },
+  hi: {
+    nav: {
+      documents: 'दस्तावेज़',
+      howItWorks: 'यह कैसे काम करता है',
+      feedback: 'फ़ीडबैक',
+      privacy: 'गोपनीयता',
+      feedbackNoticeTitle: 'फ़ीडबैक',
+      feedbackNoticeBody: 'फ़ीडबैक फ़ीचर फ़ेज़ 5 में जोड़ा जाएगा।',
+      close: 'बंद करें',
+    },
+    hero: {
+      labelLine1: 'हस्ताक्षर करने से',
+      labelLine2: 'पहले पढ़ें',
+      scrollDown: 'नीचे स्क्रॉल करें',
+      headline: 'जानें आप किस पर हस्ताक्षर कर रहे हैं।',
+      paragraphPrefix:
+        'अर्थ आपके किराये के एग्रीमेंट, जॉब ऑफ़र या लोन को पढ़ता है, जोखिम बताता है, और बताता है कि क्या कहना है — ',
+      paragraphHighlight: 'इसकी असली कीमत क्या है।',
+    },
+    upload: {
+      dropLabel: 'PDF या फ़ोटो यहाँ डालें',
+      dragOverLabel: 'जोड़ने के लिए छोड़ें',
+      title: 'अपना दस्तावेज़ अपलोड करें',
+      chooseFile: 'फ़ाइल चुनें',
+      useCamera: 'कैमरा उपयोग करें',
+      pasteText: 'टेक्स्ट पेस्ट करें',
+      hidePasteText: 'टेक्स्ट छिपाएँ',
+      pastePlaceholder: 'अपना एग्रीमेंट या ऑफ़र टेक्स्ट यहाँ पेस्ट करें…',
+      note: 'PDF, JPG, PNG, WEBP · अधिकतम 4 MB · अर्थ द्वारा संग्रहीत नहीं',
+      remove: 'हटाएँ',
+      analyseButton: 'दस्तावेज़ जांचें',
+      analyseDisabledTooltip: 'दस्तावेज़ पढ़ना अगले फ़ेज़ में जोड़ा जाएगा',
+      errors: {
+        invalidType:
+          'अमान्य फ़ाइल प्रकार। कृपया PDF, JPG, PNG या WEBP फ़ाइल अपलोड करें।',
+        tooManyImages: 'आप एक बार में अधिकतम 6 फ़ोटो अपलोड कर सकते हैं।',
+        mixedPdfAndImages:
+          'कृपया या तो 1 PDF या अधिकतम 6 फ़ोटो अपलोड करें, दोनों एक साथ नहीं।',
+        multiplePdfs: 'कृपया एक बार में केवल 1 PDF अपलोड करें।',
+        tooLarge: 'कुल फ़ाइल आकार 4 MB से अधिक है।',
+      },
+    },
+    docTypes: {
+      auto: 'स्वतः पहचानें',
+      rental_agreement: 'किराया',
+      job_offer: 'नौकरी ऑफ़र',
+      loan_agreement: 'लोन',
+      insurance_policy: 'बीमा',
+      terms_conditions: 'शर्तें',
+      other: 'अन्य',
+    },
+    howItWorks: {
+      headingPrefix: 'यह कैसे ',
+      headingAccent: 'काम करता है',
+      steps: [
+        {
+          title: 'अपलोड करें',
+          body: 'अपने किराये के एग्रीमेंट, जॉब ऑफ़र, लोन या पॉलिसी की फ़ोटो या PDF डालें। हम इसे सेकंडों में पढ़ते हैं।',
+        },
+        {
+          title: 'समझें',
+          body: 'हर जोखिम भरा क्लॉज़ आपके अपने दस्तावेज़ से उद्धृत होता है। गणित कोड से होता है, AI के अंदाज़े से नहीं।',
+        },
+        {
+          title: 'कदम उठाएँ',
+          body: 'निर्णय, बाहर निकलने की लागत, पूछने के लिए सवाल और भेजने के लिए तैयार संदेश अंग्रेज़ी, हिंदी या कन्नड़ में पाएँ।',
+        },
+      ],
+    },
+    faq: {
+      heading: 'सवाल-जवाब',
+      items: [
+        {
+          question: 'क्या यह कानूनी सलाह है?',
+          answer:
+            'यह जानकारी है, कानूनी सलाह नहीं। अर्थ आपके दस्तावेज़ से सामान्य जोखिम और संख्याएँ दिखाता है, लेकिन यह वकील नहीं है।',
+        },
+        {
+          question: 'मेरे दस्तावेज़ का क्या होता है?',
+          answer:
+            'आपका दस्तावेज़ पढ़ने के लिए Google के Gemini API पर भेजा जाता है। अर्थ आपके दस्तावेज़, उसके टेक्स्ट या परिणामों को अपने सर्वर पर सहेजता नहीं है। परिणाम आपके ब्राउज़र टैब में तब तक रहते हैं जब तक आप उसे बंद नहीं करते।',
+        },
+        {
+          question: 'क्या Google मेरे दस्तावेज़ का उपयोग AI प्रशिक्षण के लिए करता है?',
+          answer:
+            'Google के मुफ़्त API स्तर पर, Google अपने उत्पादों को बेहतर बनाने के लिए सबमिट की गई सामग्री का उपयोग कर सकता है। जब अर्थ पेड स्तर पर चलता है, तो Google बताता है कि सामग्री का उपयोग उस तरह नहीं किया जाता है।',
+        },
+        {
+          question: 'क्या मुझे अपना आधार, पैन या पासपोर्ट अपलोड करना चाहिए?',
+          answer:
+            'कृपया आईडी पेज (आधार, पैन, पासपोर्ट) अपलोड न करें। अर्थ को इनकी आवश्यकता नहीं है।',
+        },
+        {
+          question: 'कौन-सी भाषाएँ और दस्तावेज़ समर्थित हैं?',
+          answer:
+            'अर्थ अंग्रेज़ी, हिंदी और कन्नड़ में किराये के एग्रीमेंट, जॉब ऑफ़र, लोन एग्रीमेंट, बीमा पॉलिसी और ऐप शर्तों का समर्थन करता है।',
+        },
+      ],
+    },
+    footer: {
+      disclaimer: 'जानकारी, कानूनी सलाह नहीं।',
+    },
+    privacy: {
+      title: 'गोपनीयता',
+      intro:
+        'अर्थ को इस तरह बनाया गया है कि वह आपका दस्तावेज़ पढ़े और तुरंत भूल जाए।',
+      sections: [
+        {
+          heading: '1. आपका दस्तावेज़ कैसे पढ़ा जाता है',
+          body: 'आपका दस्तावेज़ पढ़ने के लिए Google के Gemini API पर भेजा जाता है। अर्थ आपके दस्तावेज़, उसके टेक्स्ट या परिणामों को अपने सर्वर पर सहेजता नहीं है। परिणाम आपके ब्राउज़र टैब में तब तक रहते हैं जब तक आप उसे बंद नहीं करते।',
+        },
+        {
+          heading: '2. Gemini API स्तर',
+          body: 'Google के मुफ़्त API स्तर पर, Google अपने उत्पादों को बेहतर बनाने के लिए सबमिट की गई सामग्री का उपयोग कर सकता है। जब अर्थ पेड स्तर पर चलता है, तो Google बताता है कि सामग्री का उपयोग उस तरह नहीं किया जाता है।',
+        },
+        {
+          heading: '3. क्या अपलोड न करें',
+          body: 'कृपया आईडी पेज (आधार, पैन, पासपोर्ट) अपलोड न करें। अर्थ को इनकी आवश्यकता नहीं है।',
+        },
+      ],
+      backHome: 'होम पर वापस जाएँ',
+    },
+    notFound: {
+      title: 'पेज नहीं मिला',
+      body: 'आप जिस पेज को खोज रहे हैं वह मौजूद नहीं है।',
+      backHome: 'होम पर वापस जाएँ',
+    },
+  },
+  kn: {
+    nav: {
+      documents: 'ದಾಖಲೆಗಳು',
+      howItWorks: 'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
+      feedback: 'ಪ್ರತಿಕ್ರಿಯೆ',
+      privacy: 'ಗೌಪ್ಯತೆ',
+      feedbackNoticeTitle: 'ಪ್ರತಿಕ್ರಿಯೆ',
+      feedbackNoticeBody: 'ಪ್ರತಿಕ್ರಿಯೆ ಸೌಲಭ್ಯವನ್ನು ಹಂತ 5 ರಲ್ಲಿ ಸೇರಿಸಲಾಗುತ್ತದೆ.',
+      close: 'ಮುಚ್ಚಿ',
+    },
+    hero: {
+      labelLine1: 'ಸಹಿ ಮಾಡುವ ಮೊದಲು',
+      labelLine2: 'ಓದಿ',
+      scrollDown: 'ಕೆಳಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ',
+      headline: 'ನೀವು ಏನಕ್ಕೆ ಸಹಿ ಮಾಡುತ್ತಿದ್ದೀರಿ ಎಂದು ತಿಳಿಯಿರಿ.',
+      paragraphPrefix:
+        'ಅರ್ಥ್ ನಿಮ್ಮ ಬಾಡಿಗೆ ಒಪ್ಪಂದ, ಉದ್ಯೋಗ ಆಫರ್ ಅಥವಾ ಸಾಲವನ್ನು ಓದಿ ಅಪಾಯಗಳನ್ನು ಗುರುತಿಸುತ್ತದೆ ಮತ್ತು ಏನು ಹೇಳಬೇಕೆಂದು ತಿಳಿಸುತ್ತದೆ — ',
+      paragraphHighlight: 'ನಿಜವಾದ ವೆಚ್ಚ ಎಷ್ಟು ಎಂಬುದನ್ನು.',
+    },
+    upload: {
+      dropLabel: 'PDF ಅಥವಾ ಫೋಟೋ ಇಲ್ಲಿ ಹಾಕಿ',
+      dragOverLabel: 'ಸೇರಿಸಲು ಬಿಡಿ',
+      title: 'ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ',
+      chooseFile: 'ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ',
+      useCamera: 'ಕ್ಯಾಮೆರಾ ಬಳಸಿ',
+      pasteText: 'ಪಠ್ಯವನ್ನು ಅಂಟಿಸಿ',
+      hidePasteText: 'ಪಠ್ಯವನ್ನು ಮರೆಮಾಡಿ',
+      pastePlaceholder: 'ನಿಮ್ಮ ಒಪ್ಪಂದ ಅಥವಾ ಆಫರ್ ಪಠ್ಯವನ್ನು ಇಲ್ಲಿ ಅಂಟಿಸಿ…',
+      note: 'PDF, JPG, PNG, WEBP · ಗರಿಷ್ಠ 4 MB · ಅರ್ಥ್ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ',
+      remove: 'ತೆಗೆದುಹಾಕಿ',
+      analyseButton: 'ದಾಖಲೆಯನ್ನು ವಿಶ್ಲೇಷಿಸಿ',
+      analyseDisabledTooltip: 'ಓದುವ ಸೌಲಭ್ಯವನ್ನು ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುತ್ತದೆ',
+      errors: {
+        invalidType:
+          'ಬೆಂಬಲವಿಲ್ಲದ ಫೈಲ್ ಪ್ರಕಾರ. ದಯವಿಟ್ಟು PDF, JPG, PNG ಅಥವಾ WEBP ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
+        tooManyImages: 'ನೀವು ಒಮ್ಮೆಲೆ ಗರಿಷ್ಠ 6 ಚಿತ್ರಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಬಹುದು.',
+        mixedPdfAndImages:
+          'ದಯವಿಟ್ಟು 1 PDF ಅಥವಾ ಗರಿಷ್ಠ 6 ಚಿತ್ರಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ, ಎರಡನ್ನೂ ಒಟ್ಟಿಗೆ ಅಲ್ಲ.',
+        multiplePdfs: 'ದಯವಿಟ್ಟು ಒಮ್ಮೆಲೆ ಕೇವಲ 1 PDF ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
+        tooLarge: 'ಒಟ್ಟು ಫೈಲ್ ಗಾತ್ರ 4 MB ಮೀರಿದೆ.',
+      },
+    },
+    docTypes: {
+      auto: 'ಸ್ವಯಂ-ಪತ್ತೆ',
+      rental_agreement: 'ಬಾಡಿಗೆ',
+      job_offer: 'ಉದ್ಯೋಗ ಆಫರ್',
+      loan_agreement: 'ಸಾಲ',
+      insurance_policy: 'ವಿಮೆ',
+      terms_conditions: 'ನಿಯಮಗಳು',
+      other: 'ಇತರೆ',
+    },
+    howItWorks: {
+      headingPrefix: 'ಇದು ಹೇಗೆ ',
+      headingAccent: 'ಕೆಲಸ ಮಾಡುತ್ತದೆ',
+      steps: [
+        {
+          title: 'ಅಪ್‌ಲೋಡ್ ಮಾಡಿ',
+          body: 'ನಿಮ್ಮ ಬಾಡಿಗೆ ಒಪ್ಪಂದ, ಉದ್ಯೋಗ ಆಫರ್, ಸಾಲ ಅಥವಾ ಪಾಲಿಸಿಯ ಫೋಟೋ ಅಥವಾ PDF ಹಾಕಿ. ನಾವು ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಓದುತ್ತೇವೆ.',
+        },
+        {
+          title: 'ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ',
+          body: 'ಪ್ರತಿ ಅಪಾಯಕಾರಿ ನಿಯಮವನ್ನು ನಿಮ್ಮ ದಾಖಲೆಯಿಂದಲೇ ಉಲ್ಲೇಖಿಸಲಾಗುತ್ತದೆ. ಲೆಕ್ಕಾಚಾರವನ್ನು ಕೋಡ್ ಮಾಡುತ್ತದೆ, AI ಅಲ್ಲ.',
+        },
+        {
+          title: 'ಕ್ರಮ ಕೈಗೊಳ್ಳಿ',
+          body: 'ತೀರ್ಪು, ಹೊರಬರುವ ವೆಚ್ಚ, ಕೇಳಬೇಕಾದ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಕಳುಹಿಸಲು ಸಿದ್ಧ ಸಂದೇಶವನ್ನು ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಪಡೆಯಿರಿ.',
+        },
+      ],
+    },
+    faq: {
+      heading: 'ಪ್ರಶ್ನೆಗಳು',
+      items: [
+        {
+          question: 'ಇದು ಕಾನೂನು ಸಲಹೆಯೇ?',
+          answer:
+            'ಇದು ಮಾಹಿತಿ, ಕಾನೂನು ಸಲಹೆಯಲ್ಲ. ಅರ್ಥ್ ನಿಮ್ಮ ದಾಖಲೆಯಿಂದ ಸಾಮಾನ್ಯ ಅಪಾಯಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ತೋರಿಸುತ್ತದೆ, ಆದರೆ ಇದು ವಕೀಲರಲ್ಲ.',
+        },
+        {
+          question: 'ನನ್ನ ದಾಖಲೆಗೆ ಏನಾಗುತ್ತದೆ?',
+          answer:
+            'ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಓದಲು Google ನ Gemini API ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಅರ್ಥ್ ನಿಮ್ಮ ದಾಖಲೆ, ಅದರ ಪಠ್ಯ ಅಥವಾ ಫಲಿತಾಂಶಗಳನ್ನು ತನ್ನ ಸರ್ವರ್‌ಗಳಲ್ಲಿ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ನೀವು ಟ್ಯಾಬ್ ಮುಚ್ಚುವವರೆಗೆ ಫಲಿತಾಂಶಗಳು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಇರುತ್ತವೆ.',
+        },
+        {
+          question: 'AI ತರಬೇತಿಗೆ Google ನನ್ನ ದಾಖಲೆಯನ್ನು ಬಳಸುತ್ತದೆಯೇ?',
+          answer:
+            'Google ನ ಉಚಿತ API ಹಂತದಲ್ಲಿ, ತನ್ನ ಉತ್ಪನ್ನಗಳನ್ನು ಸುಧಾರಿಸಲು ಸಲ್ಲಿಸಿದ ವಿಷಯವನ್ನು Google ಬಳಸಬಹುದು. ಅರ್ಥ್ ಪಾವತಿಸಿದ ಹಂತದಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದ್ದಾಗ, ವಿಷಯವನ್ನು ಆ ರೀತಿ ಬಳಸಲಾಗುವುದಿಲ್ಲ ಎಂದು Google ಹೇಳುತ್ತದೆ.',
+        },
+        {
+          question: 'ನಾನು ಆಧಾರ್, ಪ್ಯಾನ್ ಅಥವಾ ಪಾಸ್‌ಪೋರ್ಟ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಬೇಕೇ?',
+          answer:
+            'ದಯವಿಟ್ಟು ಗುರುತಿನ ಪುಟಗಳನ್ನು (ಆಧಾರ್, ಪ್ಯಾನ್, ಪಾಸ್‌ಪೋರ್ಟ್) ಅಪ್‌ಲೋಡ್ ಮಾಡಬೇಡಿ. ಅರ್ಥ್‌ಗೆ ಅವುಗಳ ಅಗತ್ಯವಿಲ್ಲ.',
+        },
+        {
+          question: 'ಯಾವ ಭಾಷೆಗಳು ಮತ್ತು ದಾಖಲೆಗಳು ಬೆಂಬಲಿತವಾಗಿವೆ?',
+          answer:
+            'ಅರ್ಥ್ ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ಬಾಡಿಗೆ ಒಪ್ಪಂದಗಳು, ಉದ್ಯೋಗ ಆಫರ್‌ಗಳು, ಸಾಲ ಒಪ್ಪಂದಗಳು, ವಿಮಾ ಪಾಲಿಸಿಗಳು ಮತ್ತು ಆ್ಯಪ್ ನಿಯಮಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.',
+        },
+      ],
+    },
+    footer: {
+      disclaimer: 'ಮಾಹಿತಿ, ಕಾನೂನು ಸಲಹೆಯಲ್ಲ.',
+    },
+    privacy: {
+      title: 'ಗೌಪ್ಯತೆ',
+      intro:
+        'ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಓದಿ ತಕ್ಷಣ ಮರೆಯುವಂತೆ ಅರ್ಥ್ ಅನ್ನು ನಿರ್ಮಿಸಲಾಗಿದೆ.',
+      sections: [
+        {
+          heading: '1. ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಹೇಗೆ ಓದಲಾಗುತ್ತದೆ',
+          body: 'ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಓದಲು Google ನ Gemini API ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಅರ್ಥ್ ನಿಮ್ಮ ದಾಖಲೆ, ಅದರ ಪಠ್ಯ ಅಥವಾ ಫಲಿತಾಂಶಗಳನ್ನು ತನ್ನ ಸರ್ವರ್‌ಗಳಲ್ಲಿ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ನೀವು ಟ್ಯಾಬ್ ಮುಚ್ಚುವವರೆಗೆ ಫಲಿತಾಂಶಗಳು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಇರುತ್ತವೆ.',
+        },
+        {
+          heading: '2. Gemini API ಹಂತ',
+          body: 'Google ನ ಉಚಿತ API ಹಂತದಲ್ಲಿ, ತನ್ನ ಉತ್ಪನ್ನಗಳನ್ನು ಸುಧಾರಿಸಲು ಸಲ್ಲಿಸಿದ ವಿಷಯವನ್ನು Google ಬಳಸಬಹುದು. ಅರ್ಥ್ ಪಾವತಿಸಿದ ಹಂತದಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದ್ದಾಗ, ವಿಷಯವನ್ನು ಆ ರೀತಿ ಬಳಸಲಾಗುವುದಿಲ್ಲ ಎಂದು Google ಹೇಳುತ್ತದೆ.',
+        },
+        {
+          heading: '3. ಏನನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಬಾರದು',
+          body: 'ದಯವಿಟ್ಟು ಗುರುತಿನ ಪುಟಗಳನ್ನು (ಆಧಾರ್, ಪ್ಯಾನ್, ಪಾಸ್‌ಪೋರ್ಟ್) ಅಪ್‌ಲೋಡ್ ಮಾಡಬೇಡಿ. ಅರ್ಥ್‌ಗೆ ಅವುಗಳ ಅಗತ್ಯವಿಲ್ಲ.',
+        },
+      ],
+      backHome: 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ',
+    },
+    notFound: {
+      title: 'ಪುಟ ಕಂಡುಬಂದಿಲ್ಲ',
+      body: 'ನೀವು ಹುಡುಕುತ್ತಿರುವ ಪುಟ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ.',
+      backHome: 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ',
+    },
+  },
+};
+
+export function getCopy(lang: Lang): LandingCopy {
+  return COPY[lang] ?? COPY.en;
+}
