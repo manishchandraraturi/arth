@@ -26,9 +26,9 @@ export function Navbar({ lang, onLangChange, onFeedbackClick }: NavbarProps) {
         >
           ARTH
         </Link>
-        <a href="#upload-box" className={`hidden md:inline-block ${linkClass}`}>
+        <Link href="/compare" className={`hidden md:inline-block ${linkClass}`}>
           {copy.nav.documents}
-        </a>
+        </Link>
       </div>
 
       <div className="hidden lg:block" aria-hidden="true" />

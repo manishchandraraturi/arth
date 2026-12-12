@@ -8,6 +8,10 @@ import {
 } from '@/lib/llm/gemini';
 import { evaluateRules } from '@/lib/rules';
 import { calculateRental } from '@/lib/calc/rental';
+import { calculateLoan } from '@/lib/calc/loan';
+import { calculateJob } from '@/lib/calc/job';
+import { calculateSubscription } from '@/lib/calc/subscription';
+import { incrementStats } from '@/lib/server/stats';
 import { logApiEvent } from '@/lib/server/log';
 import {
   checkAndIncrementQuota,
@@ -124,8 +128,21 @@ export async function handleAnalyzeRequest(
       missing: core.missing,
       scamSignals: core.scamSignals,
     });
-    const calculators =
-      core.docType === 'rental_agreement' ? calculateRental(core.facts) : [];
+    let calculators = [] as AnalysisResult['calculators'];
+    if (core.docType === 'rental_agreement') {
+      calculators = calculateRental(core.facts);
+    } else if (core.docType === 'loan_agreement') {
+      calculators = calculateLoan(core.facts);
+    } else if (core.docType === 'job_offer') {
+      calculators = calculateJob(core.facts, core.clauses);
+    } else if (core.docType === 'terms_conditions') {
+      calculators = calculateSubscription(core.facts);
+    }
+
+    const flagCount = rules.hits.filter(
+      (h) => h.severity === 'risk' || h.severity === 'caution',
+    ).length;
+    await incrementStats(flagCount);
 
     const fullResult: AnalysisResult = {
       ...core,

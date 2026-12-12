@@ -19,6 +19,18 @@
 - lint/typecheck/test/build: PASS (counts), screenshots in evidence/Pn/
 ```
 
+## [Phase P5 — Packs & Extras] — 2026-12-12 — tag p5
+### Added
+- `src/lib/rules/{job,loan,insurance,tnc}.ts` and `src/lib/calc/{loan,job,subscription}.ts` (`F-07`, `F-16`, `F-21`).
+- `ScamSignalsCard.tsx`, `/compare` (`CompareTable.tsx`, `arth:compare:v1` in `session.ts`) (`F-17`).
+- `src/lib/server/stats.ts`, `GET /api/stats`, `StatsBar.tsx`, `POST /api/feedback`, `FeedbackModal.tsx` (`F-18`, `F-19`).
+- `tests/fixtures/rental-{risky,fair}.txt`, `scripts/capture-sample.ts`, `"TRY A SAMPLE"` in `UploadBox.tsx`, `"SAMPLE"` badge in `VerdictCard.tsx` (`F-20`).
+- Unit tests in `tests/unit/p5-packs-extras.test.ts` (7 tests).
+### Known issues
+- `public/samples/rental-sample.result.json` not yet captured (`NOT_CONFIGURED`: `GEMINI_API_KEY` missing in `.env.local`).
+### Evidence
+- lint/typecheck/test/build: PASS (65/65 unit tests across 10 files).
+
 ## [Phase P4 — Action Features] — 2026-12-12 — tag p4
 ### Added
 - `src/lib/client/ics.ts` (`ics`), `NegotiationCard`, `QuestionsCard`, `DatesCard` (F-08, F-09, F-11).

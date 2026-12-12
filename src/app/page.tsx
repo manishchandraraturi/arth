@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { LANGS, type Lang } from '@/lib/types';
-import { getCopy } from '@/lib/i18n';
 import { LANG_STORAGE_KEY } from '@/components/layout/LanguageSwitch';
 import { Hero } from '@/components/landing/Hero';
 import { HowItWorks } from '@/components/landing/HowItWorks';
+import { StatsBar } from '@/components/landing/StatsBar';
 import { Faq } from '@/components/landing/Faq';
 import { Footer } from '@/components/layout/Footer';
-import { Modal } from '@/components/ui/Modal';
+import { FeedbackModal } from '@/components/landing/FeedbackModal';
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>('en');
@@ -25,8 +25,6 @@ export default function Home() {
     }
   }, []);
 
-  const copy = getCopy(lang);
-
   return (
     <main className="flex flex-col flex-1">
       <Hero
@@ -35,30 +33,14 @@ export default function Home() {
         onFeedbackClick={() => setFeedbackOpen(true)}
       />
       <HowItWorks lang={lang} />
+      <StatsBar />
       <Faq lang={lang} />
       <Footer lang={lang} onFeedbackClick={() => setFeedbackOpen(true)} />
 
-      <Modal
+      <FeedbackModal
         open={feedbackOpen}
         onClose={() => setFeedbackOpen(false)}
-        title={copy.nav.feedbackNoticeTitle}
-      >
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-medium text-ink">
-            {copy.nav.feedbackNoticeTitle}
-          </h2>
-          <button
-            type="button"
-            onClick={() => setFeedbackOpen(false)}
-            className="cursor-pointer text-[12px] font-medium uppercase tracking-[0.02em] text-ink-nav hover:underline"
-          >
-            {copy.nav.close}
-          </button>
-        </div>
-        <p className="mt-4 text-[16px] text-ink-2">
-          {copy.nav.feedbackNoticeBody}
-        </p>
-      </Modal>
+      />
     </main>
   );
 }

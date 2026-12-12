@@ -223,6 +223,23 @@ export function UploadBox({ lang, docTypeHint = 'auto' }: UploadBoxProps) {
     }
   };
 
+  const handleTrySample = async () => {
+    if (isAnalysing) return;
+    setError(null);
+    try {
+      const res = await fetch('/samples/rental-sample.result.json');
+      if (!res.ok) {
+        setError('Sample document is not available yet.');
+        return;
+      }
+      const sample = (await res.json()) as AnalysisResult;
+      saveResult({ ...sample, isSample: true });
+      router.push('/result');
+    } catch {
+      setError('Sample document could not be loaded.');
+    }
+  };
+
   const hasContent = files.length > 0 || pastedText.trim().length > 0;
   const statusMessages = ANALYSE_STATUS_MESSAGES[lang];
 
@@ -281,6 +298,15 @@ export function UploadBox({ lang, docTypeHint = 'auto' }: UploadBoxProps) {
             className="text-[16px] uppercase"
           >
             {pasteOpen ? copy.upload.hidePasteText : copy.upload.pasteText}
+          </Button>
+
+          <Button
+            variant="link"
+            disabled={isAnalysing}
+            onClick={handleTrySample}
+            className="text-[16px] uppercase text-accent-ink"
+          >
+            TRY A SAMPLE
           </Button>
         </div>
 

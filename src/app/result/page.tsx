@@ -30,6 +30,7 @@ import { QuestionsCard } from '@/components/result/QuestionsCard';
 import { DatesCard } from '@/components/result/DatesCard';
 import { DocumentView } from '@/components/result/DocumentView';
 import { SigningCard } from '@/components/result/SigningCard';
+import { ScamSignalsCard } from '@/components/result/ScamSignalsCard';
 
 function toTranslatablePayload(result: AnalysisResult): TranslatablePayload {
   const keyTermLabels: Record<string, string> = {};
@@ -233,6 +234,10 @@ export default function ResultPage() {
           hits={result.rules.hits}
           lang={lang}
         />
+
+        {result.docType === 'job_offer' ? (
+          <ScamSignalsCard scamSignals={result.scamSignals} lang={lang} />
+        ) : null}
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <NegotiationCard message={result.negotiationMessage} lang={lang} />

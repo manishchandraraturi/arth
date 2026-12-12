@@ -2,6 +2,14 @@ import type { AnalysisResult } from '@/lib/types';
 
 export const RESULT_STORAGE_KEY = 'arth:result:v1';
 export const CACHE_STORAGE_KEY = 'arth:cache:v1';
+export const COMPARE_STORAGE_KEY = 'arth:compare:v1';
+
+export interface ComparePair {
+  a: AnalysisResult | null;
+  b: AnalysisResult | null;
+}
+
+let memoryCompare: ComparePair = { a: null, b: null };
 
 let memoryResult: AnalysisResult | null = null;
 const memoryCache = new Map<string, AnalysisResult>();
@@ -9,6 +17,40 @@ const memoryCache = new Map<string, AnalysisResult>();
 export function resetSessionMemoryForTests(): void {
   memoryResult = null;
   memoryCache.clear();
+  memoryCompare = { a: null, b: null };
+}
+
+export function loadCompare(): ComparePair {
+  try {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      const raw = window.sessionStorage.getItem(COMPARE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as ComparePair;
+        memoryCompare = parsed;
+        return parsed;
+      }
+    }
+  } catch {
+    // sessionStorage unavailable
+  }
+  return memoryCompare;
+}
+
+export function saveCompareSlot(
+  slot: 'a' | 'b',
+  result: AnalysisResult | null,
+): ComparePair {
+  const current = loadCompare();
+  const next: ComparePair = { ...current, [slot]: result };
+  memoryCompare = next;
+  try {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      window.sessionStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(next));
+    }
+  } catch {
+    // sessionStorage unavailable
+  }
+  return next;
 }
 
 export function saveResult(

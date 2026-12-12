@@ -1,0 +1,11 @@
+RESIDENTIAL RENTAL AGREEMENT (FICTIONAL TEST FIXTURE)
+
+This Rental Agreement is made on 2026-01-01 between Ms. K. Rao (Landlord) and Mr. V. Menon (Tenant) for the premises at 44, Garden Road, Bengaluru.
+
+1. Monthly Rent: The Tenant shall pay a monthly rent of Rs. 22,000 on or before the 5th of every month.
+2. Security Deposit: The Tenant shall pay a security deposit of Rs. 44,000 (2 months rent). The Landlord shall refund the security deposit within 30 days of handover, with an itemised list of any deductions for damages beyond normal wear and tear.
+3. Term and Lock-in: The agreement is for 11 months with no lock-in period.
+4. Early Exit: Either party may terminate the agreement by giving 30 days written notice, with no exit penalty.
+5. Annual Rent Escalation: Rent may increase by up to 5% upon renewal by mutual consent.
+6. Entry and Inspection: The Landlord shall give at least 24 hours prior written notice before entering the premises.
+7. Repairs and Maintenance: Structural and major plumbing repairs shall be borne by the Landlord; minor day-to-day maintenance by the Tenant. Monthly society maintenance charges are Rs. 2,500.

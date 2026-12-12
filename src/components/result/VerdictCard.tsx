@@ -63,6 +63,11 @@ export function VerdictCard({
         </div>
 
         <div className="flex items-center gap-4">
+          {result.isSample ? (
+            <span className="border border-accent-ink px-2 py-0.5 font-mono text-[11px] uppercase text-accent-ink">
+              SAMPLE
+            </span>
+          ) : null}
           <span
             aria-hidden="true"
             className={`inline-block h-6 w-6 shrink-0 ${VERDICT_SQUARE_CLASSES[result.rules.verdict]}`}

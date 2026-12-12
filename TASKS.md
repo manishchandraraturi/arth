@@ -94,10 +94,10 @@ Goal: the full core flow works end to end for rental agreements.
 **Checks:** open the `.ics` in a calendar; download the card PNG and inspect it; keyboard-only run of Result page.
 
 ## P5 — Packs & Extras (F-07 rest, F-16…F-21)
-**Slice P5a — packs:** [ ] `rules/job|loan|insurance|tnc.ts`, `calc/loan|job|subscription.ts`, ScamSignalsCard, KeyTerms per docType; unit tests for every rule ID and calculator (use the EMI known value in TESTING §2)
-**Slice P5b — compare:** [ ] `/compare`, CompareTable (same docType only, clear message otherwise), `arth:compare:v1`
-**Slice P5c — counters and feedback:** [ ] `server/stats.ts`, `/api/stats`, StatsBar (hidden when not configured), `/api/feedback` (honeypot, rate limit), FeedbackModal per DESIGN §9
-**Slice P5d — sample:** [ ] `scripts/capture-sample.ts` runs the real pipeline on `tests/fixtures/rental-risky.txt` and writes `public/samples/rental-sample.result.json` with `isSample:true` (never hand-edited); "Try a sample" button on Landing and in error states
+**Slice P5a — packs:** [x] `rules/job|loan|insurance|tnc.ts`, `calc/loan|job|subscription.ts`, ScamSignalsCard, KeyTerms per docType; unit tests for every rule ID and calculator (use the EMI known value in TESTING §2) (`src/lib/rules/*.ts`, `src/lib/calc/*.ts`, `ScamSignalsCard.tsx`, `tests/unit/p5-packs-extras.test.ts`)
+**Slice P5b — compare:** [x] `/compare`, CompareTable (same docType only, clear message otherwise), `arth:compare:v1` (`src/app/compare/page.tsx`, `CompareTable.tsx`, `src/lib/client/session.ts`, `tests/unit/p5-packs-extras.test.ts`)
+**Slice P5c — counters and feedback:** [x] `server/stats.ts`, `/api/stats`, StatsBar (hidden when not configured), `/api/feedback` (honeypot, rate limit), FeedbackModal per DESIGN §9 (`src/lib/server/stats.ts`, `src/app/api/stats/route.ts`, `src/app/api/feedback/route.ts`, `StatsBar.tsx`, `FeedbackModal.tsx`, `tests/unit/p5-packs-extras.test.ts`)
+**Slice P5d — sample:** [ ] `scripts/capture-sample.ts` runs the real pipeline on `tests/fixtures/rental-risky.txt` and writes `public/samples/rental-sample.result.json` with `isSample:true` (never hand-edited); "Try a sample" button on Landing and in error states (script & UI wired; SPEC GAP: `F-20` live capture requires `GEMINI_API_KEY` in `.env.local`)
 **Done when:** a job offer shows scam signals and guaranteed-vs-at-risk pay; a loan shows EMI/total interest/prepayment charge; two rentals compare; sample works with the key removed.
 
 ## P6 — Hardening & Launch
