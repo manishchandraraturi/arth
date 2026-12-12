@@ -61,9 +61,9 @@ Goal: a real document goes in, validated structured data comes out.
 - [x] `llm/verify-quotes.ts` per API.md §8
 - [x] Unit tests: schema accept/reject, unknown tag/missing id dropped, quote verification cases, error mapping (quota → `LLM_QUOTA`) (`tests/unit/p2a-llm.test.ts` 9/9)
 **Slice P2b — route**
-- [ ] `server/validate-upload.ts`, `server/quota.ts` (in-memory + optional Upstash), `server/log.ts` (no content fields)
-- [ ] `/api/analyze` returns `AnalysisCore` (API.md §2 phase note); `maxDuration = 120`; `NOT_CONFIGURED` when no key
-- [ ] Unit/route tests (mocked wrapper): success, each error code, injection text does not change output shape
+- [x] `server/validate-upload.ts`, `server/quota.ts` (in-memory + optional Upstash), `server/log.ts` (no content fields) (`src/lib/server/*.ts`)
+- [x] `/api/analyze` returns `AnalysisCore` (API.md §2 phase note); `maxDuration = 120`; `NOT_CONFIGURED` when no key (`src/app/api/analyze/route.ts`)
+- [x] Unit/route tests (mocked wrapper): success, each error code, injection text does not change output shape (`tests/unit/p2b-analyze-route.test.ts` 8/8)
 **Slice P2c — client wiring**
 - [ ] `client/compress-image.ts` (1800 px, JPEG 0.82), `client/session.ts` (`arth:result:v1`, content-hash cache)
 - [ ] UploadBox "Analyse document" enabled: calls the route, shows cycling status text (no percentages), maps all error codes to friendly messages + "Try a sample" placeholder hidden until P5

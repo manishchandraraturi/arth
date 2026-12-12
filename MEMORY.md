@@ -9,7 +9,7 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | Field | Value |
 |---|---|
 | Project | Arth — "Know what you're signing." |
-| Current phase | **P2 Analysis Core (P2a done, P2b next)** |
+| Current phase | **P2 Analysis Core (P2b done, P2c next)** |
 | Last finished phase | P1 |
 | Demo cut line | after P3 |
 | Repo | `https://github.com/manishchandraraturi/arth.git` |
@@ -23,16 +23,16 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 |---|---|---|
 | P0 | Scaffold & Deploy | DONE (code tagged `p0`; Vercel import pending) |
 | P1 | Design System & Landing | DONE (tagged `p1`; screenshots/Lighthouse noted as SPEC GAP) |
-| P2 | Analysis Core | IN PROGRESS (P2a done) |
+| P2 | Analysis Core | IN PROGRESS (P2b done) |
 | P3 | Verdict & Results | TODO |
 | P4 | Action Features | TODO |
 | P5 | Packs & Extras | TODO |
 | P6 | Hardening & Launch | TODO |
 
 ## 4. Completed / In progress / Remaining
-- Completed: docs pack v1.0; P0a scaffold; P0b `/api/health` + P0 hello page; P1a tokens/UI kit; P1b Landing + `/privacy` + `not-found`; P1c checks & tag `p1`; P2a `src/lib/llm/*` (`schema.ts`, `prompts.ts`, `verify-quotes.ts`, `gemini.ts`) + `tests/unit/p2a-llm.test.ts` (28/28 unit tests).
-- In progress: P2 (P2b `/api/analyze` route next); human Vercel import for P0.
-- Remaining: P2b–P2c and P3–P6 in TASKS.md.
+- Completed: docs pack v1.0; P0a scaffold; P0b `/api/health` + P0 hello page; P1a tokens/UI kit; P1b Landing + `/privacy` + `not-found`; P1c checks & tag `p1`; P2a `src/lib/llm/*`; P2b `src/lib/server/*` (`validate-upload.ts`, `quota.ts`, `log.ts`) + `POST /api/analyze` + `tests/unit/p2b-analyze-route.test.ts` (36/36 unit tests).
+- In progress: P2 (P2c client wiring + `/result` preview next); human Vercel import for P0.
+- Remaining: P2c and P3–P6 in TASKS.md.
 
 ## 5. Important decisions (see docs/DECISIONS.md for full list)
 Gemini `gemini-3.8-flash` single call; rules engine sets score; no database; 4 MB uploads; sample result from a real run; Next.js 16 on Vercel Hobby.
@@ -55,6 +55,7 @@ None yet.
 2. Who proofreads Hindi and Kannada?
 
 ## 10. Change log (newest first)
+- 2026-12-12 — P2b completed: `validate-upload.ts` (MIME + magic bytes), `quota.ts` (SHA-256 IP + Upstash/in-memory), `log.ts` (content-free), `POST /api/analyze` (`AnalysisCore`), `p2b-analyze-route.test.ts` (36/36 unit tests passing).
 - 2026-12-12 — P2a completed: `src/lib/llm/schema.ts`, `prompts.ts`, `verify-quotes.ts`, `gemini.ts` (`@google/genai` 3.9.0), `tests/unit/p2a-llm.test.ts` (28/28 unit tests passing).
 - 2026-12-12 — P1c completed: `lint`/`typecheck`/`test` (19/19)/`build` pass, `CHANGELOG.md` updated, tagged `p1` (headless screenshot/Lighthouse blocked by Windows GPU sandbox; logged as SPEC GAP).
 - 2026-12-12 — P1b completed: `i18n.ts` (`en`/`hi`/`kn`), `LanguageSwitch`, `Navbar`, `Hero`, `UploadBox` (local validation + disabled Analyse button), `DocTypeChips`, `HowItWorks`, `Faq`, `Footer`, `/privacy`, `not-found`, 19/19 unit tests passing.
