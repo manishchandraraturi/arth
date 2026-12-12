@@ -19,6 +19,16 @@
 - lint/typecheck/test/build: PASS (counts), screenshots in evidence/Pn/
 ```
 
+## [Phase P4 — Action Features] — 2026-12-12 — tag p4
+### Added
+- `src/lib/client/ics.ts` (`ics`), `NegotiationCard`, `QuestionsCard`, `DatesCard` (F-08, F-09, F-11).
+- `translateResult()` in `src/lib/llm/gemini.ts` and `POST /api/translate` in `src/app/api/translate/route.ts` with shape/length verification (F-10).
+- `src/lib/client/tts.ts`, `ReadAloudButton`, `GlossaryText`, `DocumentView` with verified-only highlights and `"Show in document"` scrolling (F-12, F-14, F-15).
+- `SigningCard` (1080×1350, zero PII/quotes) and `src/lib/client/share-card.ts` (`html-to-image`) (F-13).
+- Unit tests in `tests/unit/p4-actions.test.ts` (9 tests).
+### Evidence
+- lint/typecheck/test/build: PASS (58/58 unit tests across 9 files).
+
 ## [Phase P3 — Verdict & Results] — 2026-12-12 — tag p3
 ### Added
 - `src/lib/rules/*` (`score.ts`, `rental.ts` `RENT-01`..`RENT-08`, `other.ts` `MISS-01`, `index.ts`) and localized rule/error/result copy in `src/lib/i18n.ts` (`en`/`hi`/`kn`).

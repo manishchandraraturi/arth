@@ -7,6 +7,8 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Toast } from '@/components/ui/Toast';
 import { LanguageSwitch } from '@/components/layout/LanguageSwitch';
+import { ReadAloudButton } from './ReadAloudButton';
+import { GlossaryText } from './GlossaryText';
 
 const VERDICT_SQUARE_CLASSES: Record<Verdict, string> = {
   sign: 'bg-success',
@@ -18,9 +20,19 @@ export interface VerdictCardProps {
   result: AnalysisResult;
   lang: Lang;
   onLangChange: (lang: Lang) => void;
+  translating?: boolean;
+  onShareCard?: () => void;
+  sharingCard?: boolean;
 }
 
-export function VerdictCard({ result, lang, onLangChange }: VerdictCardProps) {
+export function VerdictCard({
+  result,
+  lang,
+  onLangChange,
+  translating = false,
+  onShareCard,
+  sharingCard = false,
+}: VerdictCardProps) {
   const copy = RESULT_COPY[lang];
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -31,9 +43,14 @@ export function VerdictCard({ result, lang, onLangChange }: VerdictCardProps) {
         setToastMsg(copy.actions.copiedToast);
       }
     } catch {
-      // Clipboard unavailable; ignore safely
+      // Clipboard unavailable
     }
   };
+
+  const readAloudText = [
+    result.summary,
+    ...result.clauses.slice(0, 3).map((c) => `${c.title}. ${c.plainMeaning}`),
+  ].join(' ');
 
   return (
     <Card lang={lang}>
@@ -57,25 +74,19 @@ export function VerdictCard({ result, lang, onLangChange }: VerdictCardProps) {
       </div>
 
       <p className="mt-6 max-w-3xl text-[18px] leading-[1.5] text-ink-2">
-        {result.summary}
+        <GlossaryText text={result.summary} glossary={result.glossary} />
       </p>
 
       <p className="mt-4 font-mono text-xs text-ink-2">{DISCLAIMER[lang]}</p>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-grid-line pt-4">
         <div className="flex flex-wrap items-center gap-6">
+          <ReadAloudButton text={readAloudText} lang={lang} />
           <Button
             variant="link"
-            disabled
-            title={copy.actions.addedInPhase4}
-            className="text-sm uppercase"
-          >
-            {copy.actions.readAloud}
-          </Button>
-          <Button
-            variant="link"
-            disabled
-            title={copy.actions.addedInPhase4}
+            loading={sharingCard}
+            disabled={!onShareCard || sharingCard}
+            onClick={onShareCard}
             className="text-sm uppercase"
           >
             {copy.actions.signingCard}
@@ -89,7 +100,12 @@ export function VerdictCard({ result, lang, onLangChange }: VerdictCardProps) {
           </Button>
         </div>
 
-        <LanguageSwitch lang={lang} onChange={onLangChange} />
+        <div className="flex items-center gap-4">
+          {translating ? (
+            <span className="font-mono text-xs text-ink-2">Translating…</span>
+          ) : null}
+          <LanguageSwitch lang={lang} onChange={onLangChange} />
+        </div>
       </div>
 
       <Toast message={toastMsg} onDismiss={() => setToastMsg(null)} />

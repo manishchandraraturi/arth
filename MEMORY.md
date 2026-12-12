@@ -9,8 +9,8 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | Field | Value |
 |---|---|
 | Project | Arth — "Know what you're signing." |
-| Current phase | **P3 Verdict & Results complete [DEMO CUT LINE] (tagged `p3`) — P4 next** |
-| Last finished phase | P3 |
+| Current phase | **P4 Action Features complete (tagged `p4`) — P5 next** |
+| Last finished phase | P4 |
 | Demo cut line | after P3 |
 | Repo | `https://github.com/manishchandraraturi/arth.git` |
 | Live URL | `<fill in after P0>` |
@@ -25,14 +25,14 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | P1 | Design System & Landing | DONE (tagged `p1`; screenshots/Lighthouse noted as SPEC GAP) |
 | P2 | Analysis Core | DONE (tagged `p2`) |
 | P3 | Verdict & Results | DONE (tagged `p3` — DEMO CUT LINE) |
-| P4 | Action Features | TODO |
+| P4 | Action Features | DONE (tagged `p4`) |
 | P5 | Packs & Extras | TODO |
 | P6 | Hardening & Launch | TODO |
 
 ## 4. Completed / In progress / Remaining
-- Completed: docs pack v1.0; P0–P2 (tagged `p0`–`p2`); P3a–P3c (`src/lib/rules/*`, `src/lib/calc/*`, `src/components/result/*`, `/result` page — 49/49 unit tests, tagged `p3`).
+- Completed: docs pack v1.0; P0–P3 (tagged `p0`–`p3`); P4a–P4d (`ics.ts`, `NegotiationCard`, `QuestionsCard`, `DatesCard`, `translateResult()`, `POST /api/translate`, `tts.ts`, `ReadAloudButton`, `GlossaryText`, `DocumentView`, `SigningCard`, `share-card.ts` — 58/58 unit tests, tagged `p4`).
 - In progress: Human Vercel import for P0.
-- Remaining: P4–P6 in TASKS.md.
+- Remaining: P5–P6 in TASKS.md.
 
 ## 5. Important decisions (see docs/DECISIONS.md for full list)
 Gemini `gemini-3.8-flash` single call; rules engine sets score; no database; 4 MB uploads; sample result from a real run; Next.js 16 on Vercel Hobby.
@@ -55,6 +55,7 @@ None yet.
 2. Who proofreads Hindi and Kannada?
 
 ## 10. Change log (newest first)
+- 2026-12-12 — P4 completed: `NegotiationCard`, `QuestionsCard`, `DatesCard` + `ics.ts`, `POST /api/translate` + `translateResult()`, `tts.ts` + `ReadAloudButton`, `GlossaryText`, `DocumentView`, `SigningCard` + `share-card.ts`, `tests/unit/p4-actions.test.ts` (58/58 unit tests passing), `CHANGELOG.md` updated, tagged `p4`.
 - 2026-12-12 — P3c completed [DEMO CUT LINE]: `VerdictCard`, `KeyTermsCard`, `RedFlagList`, `MissingList`, `CalculatorPanel`, complete `/result` page, `tests/unit/p3c-result-page.test.ts` (49/49 unit tests passing), `CHANGELOG.md` updated, tagged `p3`.
 - 2026-12-12 — P2c + P3a + P3b completed: `compress-image.ts`, `session.ts`, `UploadBox` wired to `/api/analyze`, `/result` preview, `src/lib/rules/*` (`RENT-01`..`RENT-08`, `MISS-01`, `score.ts`), `src/lib/calc/*` (`formatINR`, `rental.ts`), full `AnalysisResult` response, 45/45 unit tests passing, tagged `p2`.
 - 2026-12-12 — P2b completed: `validate-upload.ts` (MIME + magic bytes), `quota.ts` (SHA-256 IP + Upstash/in-memory), `log.ts` (content-free), `POST /api/analyze` (`AnalysisCore`), `p2b-analyze-route.test.ts` (36/36 unit tests passing).

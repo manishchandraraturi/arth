@@ -1,28 +1,107 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { LANGS, type AnalysisResult, type Lang } from '@/lib/types';
-import { getCopy, RESULT_COPY } from '@/lib/i18n';
-import { loadResult } from '@/lib/client/session';
+import {
+  LANGS,
+  type AnalysisResult,
+  type Lang,
+  type TranslatablePayload,
+} from '@/lib/types';
+import type { Result } from '@/lib/errors';
+import { env } from '@/lib/env';
+import { API_ERROR_MESSAGES, getCopy, RESULT_COPY } from '@/lib/i18n';
+import { loadResult, saveResult } from '@/lib/client/session';
+import { shareOrDownloadCard } from '@/lib/client/share-card';
 import { LANG_STORAGE_KEY } from '@/components/layout/LanguageSwitch';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Modal } from '@/components/ui/Modal';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { Toast } from '@/components/ui/Toast';
 import { VerdictCard } from '@/components/result/VerdictCard';
 import { KeyTermsCard } from '@/components/result/KeyTermsCard';
 import { RedFlagList } from '@/components/result/RedFlagList';
 import { MissingList } from '@/components/result/MissingList';
 import { CalculatorPanel } from '@/components/result/CalculatorPanel';
+import { NegotiationCard } from '@/components/result/NegotiationCard';
+import { QuestionsCard } from '@/components/result/QuestionsCard';
+import { DatesCard } from '@/components/result/DatesCard';
+import { DocumentView } from '@/components/result/DocumentView';
+import { SigningCard } from '@/components/result/SigningCard';
+
+function toTranslatablePayload(result: AnalysisResult): TranslatablePayload {
+  const keyTermLabels: Record<string, string> = {};
+  for (const term of result.keyTerms) {
+    keyTermLabels[term.key] = term.label;
+  }
+  return {
+    summary: result.summary,
+    keyTermLabels,
+    clauses: result.clauses.map((c) => ({
+      id: c.id,
+      title: c.title,
+      plainMeaning: c.plainMeaning,
+    })),
+    missing: result.missing.map((m) => ({
+      id: m.id,
+      label: m.label,
+      why: m.why,
+    })),
+    questionsToAsk: result.questionsToAsk,
+    negotiationMessage: result.negotiationMessage,
+    keyDates: result.keyDates.map((d) => ({ label: d.label, rule: d.rule })),
+    glossary: result.glossary,
+  };
+}
+
+function mergeTranslation(
+  result: AnalysisResult,
+  translated: TranslatablePayload,
+  lang: Lang,
+): AnalysisResult {
+  const clauseMap = new Map(translated.clauses.map((c) => [c.id, c]));
+  const missingMap = new Map(translated.missing.map((m) => [m.id, m]));
+
+  return {
+    ...result,
+    outputLanguage: lang,
+    summary: translated.summary,
+    keyTerms: result.keyTerms.map((t) => ({
+      ...t,
+      label: translated.keyTermLabels[t.key] ?? t.label,
+    })),
+    clauses: result.clauses.map((c) => {
+      const tr = clauseMap.get(c.id);
+      return tr ? { ...c, title: tr.title, plainMeaning: tr.plainMeaning } : c;
+    }),
+    missing: result.missing.map((m) => {
+      const tr = missingMap.get(m.id);
+      return tr ? { ...m, label: tr.label, why: tr.why } : m;
+    }),
+    questionsToAsk: translated.questionsToAsk,
+    negotiationMessage: translated.negotiationMessage,
+    keyDates: result.keyDates.map((d, i) => ({
+      ...d,
+      label: translated.keyDates[i]?.label ?? d.label,
+      rule: translated.keyDates[i]?.rule ?? d.rule,
+    })),
+    glossary: translated.glossary,
+  };
+}
 
 export default function ResultPage() {
   const router = useRouter();
+  const signingCardRef = useRef<HTMLDivElement>(null);
+
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [checked, setChecked] = useState(false);
   const [lang, setLang] = useState<Lang>('en');
+  const [translating, setTranslating] = useState(false);
+  const [sharingCard, setSharingCard] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
     const loaded = loadResult();
@@ -48,6 +127,54 @@ export default function ResultPage() {
       setChecked(true);
     });
   }, [router]);
+
+  const handleLangChange = async (nextLang: Lang) => {
+    setLang(nextLang);
+    if (!result || nextLang === result.outputLanguage || translating) {
+      return;
+    }
+
+    setTranslating(true);
+    try {
+      const res = await fetch('/api/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lang: nextLang,
+          payload: toTranslatablePayload(result),
+        }),
+      });
+      const json = (await res.json()) as Result<TranslatablePayload>;
+      if (!json.ok) {
+        setToastMsg(
+          API_ERROR_MESSAGES[nextLang][json.error.code] ?? json.error.message,
+        );
+        return;
+      }
+      const merged = mergeTranslation(result, json.data, nextLang);
+      setResult(merged);
+      saveResult(merged);
+    } catch {
+      setToastMsg(API_ERROR_MESSAGES[nextLang].LLM_FAILED);
+    } finally {
+      setTranslating(false);
+    }
+  };
+
+  const handleShareCard = async () => {
+    if (!signingCardRef.current || sharingCard) return;
+    setSharingCard(true);
+    try {
+      const outcome = await shareOrDownloadCard(signingCardRef.current);
+      setToastMsg(
+        outcome === 'shared' ? 'Signing card shared.' : 'Signing card downloaded.',
+      );
+    } catch {
+      setToastMsg('Could not generate signing card.');
+    } finally {
+      setSharingCard(false);
+    }
+  };
 
   const navCopy = getCopy(lang);
   const resultCopy = RESULT_COPY[lang];
@@ -81,13 +208,20 @@ export default function ResultPage() {
       <div className="sticky top-0 z-40 border-b border-dotted border-grid-line bg-bg/95">
         <Navbar
           lang={lang}
-          onLangChange={setLang}
+          onLangChange={handleLangChange}
           onFeedbackClick={() => setFeedbackOpen(true)}
         />
       </div>
 
       <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-8 px-6 py-8">
-        <VerdictCard result={result} lang={lang} onLangChange={setLang} />
+        <VerdictCard
+          result={result}
+          lang={lang}
+          onLangChange={handleLangChange}
+          translating={translating}
+          onShareCard={handleShareCard}
+          sharingCard={sharingCard}
+        />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <KeyTermsCard keyTerms={result.keyTerms} lang={lang} />
@@ -100,7 +234,22 @@ export default function ResultPage() {
           lang={lang}
         />
 
-        <MissingList missing={result.missing} lang={lang} />
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <NegotiationCard message={result.negotiationMessage} lang={lang} />
+          <QuestionsCard questions={result.questionsToAsk} lang={lang} />
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <MissingList missing={result.missing} lang={lang} />
+          <DatesCard keyDates={result.keyDates} lang={lang} />
+        </div>
+
+        <DocumentView
+          extractedText={result.extractedText}
+          truncated={result.extractedTextTruncated}
+          clauses={result.clauses}
+          lang={lang}
+        />
 
         <div>
           <Link
@@ -111,6 +260,13 @@ export default function ResultPage() {
           </Link>
         </div>
       </main>
+
+      <SigningCard
+        ref={signingCardRef}
+        result={result}
+        lang={lang}
+        appUrl={env.NEXT_PUBLIC_APP_URL}
+      />
 
       <Footer lang={lang} onFeedbackClick={() => setFeedbackOpen(true)} />
 
@@ -135,6 +291,8 @@ export default function ResultPage() {
           {navCopy.nav.feedbackNoticeBody}
         </p>
       </Modal>
+
+      <Toast message={toastMsg} onDismiss={() => setToastMsg(null)} />
     </div>
   );
 }

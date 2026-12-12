@@ -86,10 +86,10 @@ Goal: the full core flow works end to end for rental agreements.
 **Checks:** upload both fixtures through the UI; screenshots; share the live URL on a phone (**demo cut line reached**).
 
 ## P4 — Action Features (F-08…F-15)
-**Slice P4a — messages and dates:** [ ] NegotiationCard (copy + WhatsApp link), QuestionsCard, DatesCard + `client/ics.ts` (user ticks each date before download; unit-test ICS output)
-**Slice P4b — language:** [ ] `/api/translate` + `translateResult()`, length/id check → `LLM_BAD_OUTPUT`, LanguageSwitch wired (UI via `i18n.ts`, content via translate), `arth:lang` persisted; route tests
-**Slice P4c — listen and understand:** [ ] `client/tts.ts` + ReadAloudButton (voice detection, honest message), GlossaryText popovers, DocumentView with highlights and "Show in document" scrolling
-**Slice P4d — share:** [ ] SigningCard (1080×1350, no names/quotes) + `client/share-card.ts` (`html-to-image`, Web Share if available else download)
+**Slice P4a — messages and dates:** [x] NegotiationCard (copy + WhatsApp link), QuestionsCard, DatesCard + `client/ics.ts` (user ticks each date before download; unit-test ICS output) (`src/lib/client/ics.ts`, `NegotiationCard.tsx`, `QuestionsCard.tsx`, `DatesCard.tsx`, `tests/unit/p4-actions.test.ts`)
+**Slice P4b — language:** [x] `/api/translate` + `translateResult()`, length/id check → `LLM_BAD_OUTPUT`, LanguageSwitch wired (UI via `i18n.ts`, content via translate), `arth:lang` persisted; route tests (`src/app/api/translate/route.ts`, `src/lib/llm/gemini.ts`, `tests/unit/p4-actions.test.ts`)
+**Slice P4c — listen and understand:** [x] `client/tts.ts` + ReadAloudButton (voice detection, honest message), GlossaryText popovers, DocumentView with highlights and "Show in document" scrolling (`src/lib/client/tts.ts`, `ReadAloudButton.tsx`, `GlossaryText.tsx`, `DocumentView.tsx`, `tests/unit/p4-actions.test.ts`)
+**Slice P4d — share:** [x] SigningCard (1080×1350, no names/quotes) + `client/share-card.ts` (`html-to-image`, Web Share if available else download) (`SigningCard.tsx`, `src/lib/client/share-card.ts`, `tests/unit/p4-actions.test.ts`)
 **Done when:** each feature works on the risky fixture in English and Kannada (or honest voice message).
 **Checks:** open the `.ics` in a calendar; download the card PNG and inspect it; keyboard-only run of Result page.
 

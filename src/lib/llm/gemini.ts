@@ -1,7 +1,12 @@
 import { GoogleGenAI } from '@google/genai';
 import { env, isGeminiConfigured } from '@/lib/env';
 import { err, ok, type Result } from '@/lib/errors';
-import type { AnalysisCore, DocType, Lang } from '@/lib/types';
+import type {
+  AnalysisCore,
+  DocType,
+  Lang,
+  TranslatablePayload,
+} from '@/lib/types';
 import { buildAnalyzeSystemPrompt } from './prompts';
 import {
   MODEL_OUTPUT_JSON_SCHEMA,
@@ -191,5 +196,144 @@ export async function analyzeDocument(
     };
 
     return ok(core);
+  }
+}
+
+const TRANSLATE_LANGUAGE_NAMES: Record<Lang, string> = {
+  en: 'English',
+  hi: 'Hindi (हिन्दी)',
+  kn: 'Kannada (ಕನ್ನಡ)',
+};
+
+function isMatchingTranslatableShape(
+  input: TranslatablePayload,
+  output: unknown,
+): output is TranslatablePayload {
+  if (!output || typeof output !== 'object') return false;
+  const o = output as Record<string, unknown>;
+
+  if (
+    typeof o.summary !== 'string' ||
+    typeof o.negotiationMessage !== 'string' ||
+    !o.keyTermLabels ||
+    typeof o.keyTermLabels !== 'object' ||
+    !Array.isArray(o.clauses) ||
+    !Array.isArray(o.missing) ||
+    !Array.isArray(o.questionsToAsk) ||
+    !Array.isArray(o.keyDates) ||
+    !Array.isArray(o.glossary)
+  ) {
+    return false;
+  }
+
+  const inputTermKeys = Object.keys(input.keyTermLabels).sort();
+  const outTermKeys = Object.keys(
+    o.keyTermLabels as Record<string, unknown>,
+  ).sort();
+  if (
+    inputTermKeys.length !== outTermKeys.length ||
+    inputTermKeys.some((k, i) => k !== outTermKeys[i])
+  ) {
+    return false;
+  }
+
+  if (
+    o.clauses.length !== input.clauses.length ||
+    o.missing.length !== input.missing.length ||
+    o.questionsToAsk.length !== input.questionsToAsk.length ||
+    o.keyDates.length !== input.keyDates.length ||
+    o.glossary.length !== input.glossary.length
+  ) {
+    return false;
+  }
+
+  for (let i = 0; i < input.clauses.length; i++) {
+    const c = o.clauses[i] as Record<string, unknown>;
+    if (!c || c.id !== input.clauses[i].id || typeof c.title !== 'string' || typeof c.plainMeaning !== 'string') {
+      return false;
+    }
+  }
+
+  for (let i = 0; i < input.missing.length; i++) {
+    const m = o.missing[i] as Record<string, unknown>;
+    if (!m || m.id !== input.missing[i].id || typeof m.label !== 'string' || typeof m.why !== 'string') {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+export async function translateResult(
+  input: { payload: TranslatablePayload; lang: Lang },
+  transport?: GeminiTransport,
+): Promise<Result<TranslatablePayload>> {
+  if (!transport && !isGeminiConfigured()) {
+    return err(
+      'NOT_CONFIGURED',
+      'Reading is not set up on this server yet.',
+    );
+  }
+
+  const runTransport = transport ?? createDefaultTransport();
+  const basePrompt = `Translate the human-readable string values of the JSON into ${TRANSLATE_LANGUAGE_NAMES[input.lang]}. Keep every id, key and array length unchanged. Keep numbers as numerals and proper names unchanged. Plain words a 15-year-old understands. Return only JSON with the same shape.`;
+
+  let rawText = '';
+  let networkAttempts = 0;
+  let jsonAttempts = 0;
+
+  while (true) {
+    const systemInstruction =
+      jsonAttempts > 0 ? `${basePrompt}\nReturn valid JSON only.` : basePrompt;
+
+    try {
+      rawText = await runTransport({
+        model: env.GEMINI_MODEL,
+        systemInstruction,
+        parts: [{ text: JSON.stringify(input.payload) }],
+      });
+    } catch (error) {
+      if (isQuotaError(error)) {
+        return err(
+          'LLM_QUOTA',
+          'Our reading service is busy right now. Please try again in a minute.',
+        );
+      }
+      networkAttempts += 1;
+      if (networkAttempts <= 1) {
+        continue;
+      }
+      return err(
+        'LLM_FAILED',
+        'Could not reach the translation service. Please try again.',
+      );
+    }
+
+    let parsedJson: unknown;
+    try {
+      parsedJson = JSON.parse(rawText);
+    } catch {
+      jsonAttempts += 1;
+      if (jsonAttempts <= 1) {
+        continue;
+      }
+      return err(
+        'LLM_BAD_OUTPUT',
+        'The translation service returned an unexpected format.',
+      );
+    }
+
+    if (!isMatchingTranslatableShape(input.payload, parsedJson)) {
+      jsonAttempts += 1;
+      if (jsonAttempts <= 1) {
+        continue;
+      }
+      return err(
+        'LLM_BAD_OUTPUT',
+        'The translation service returned a mismatched structure.',
+      );
+    }
+
+    return ok(parsedJson);
   }
 }

@@ -1,3 +1,5 @@
+'use client';
+
 import type { Clause, Lang, RuleHit, Severity } from '@/lib/types';
 import { RESULT_COPY, RULE_MESSAGES } from '@/lib/i18n';
 import { Card } from '@/components/ui/Card';
@@ -77,6 +79,24 @@ export function RedFlagList({ clauses, hits, lang }: RedFlagListProps) {
               <blockquote className="border-l-[3px] border-accent-strong pl-4 font-mono text-[14px] leading-relaxed text-ink">
                 {clause.quote}
               </blockquote>
+
+              {clause.quoteVerified ? (
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById(`clause-${clause.id}`);
+                      if (el) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        el.focus();
+                      }
+                    }}
+                    className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.02em] text-ink-nav underline-offset-4 hover:underline"
+                  >
+                    • SHOW IN DOCUMENT
+                  </button>
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>
