@@ -19,6 +19,17 @@
 - lint/typecheck/test/build: PASS (counts), screenshots in evidence/Pn/
 ```
 
+## [Phase P3 — Verdict & Results] — 2026-12-12 — tag p3
+### Added
+- `src/lib/rules/*` (`score.ts`, `rental.ts` `RENT-01`..`RENT-08`, `other.ts` `MISS-01`, `index.ts`) and localized rule/error/result copy in `src/lib/i18n.ts` (`en`/`hi`/`kn`).
+- `src/lib/calc/format.ts` (`formatINR`) and `src/lib/calc/rental.ts` (`calculateRental`).
+- `src/components/result/*` (`VerdictCard`, `KeyTermsCard`, `RedFlagList`, `MissingList`, `CalculatorPanel`) and complete `/result` page with skeleton/empty/redirect states.
+- Unit tests `tests/unit/p3ab-rules-calc.test.ts` (9 tests) and `tests/unit/p3c-result-page.test.ts` (4 tests).
+### Changed
+- `POST /api/analyze` now returns full `AnalysisResult` (`rules`, `calculators`, `disclaimer`).
+### Evidence
+- lint/typecheck/test/build: PASS (49/49 unit tests across 8 files).
+
 ## [Phase P2 — Analysis Core] — 2026-12-12 — tag p2
 ### Added
 - `src/lib/llm/*` (`schema.ts`, `prompts.ts`, `verify-quotes.ts`, `gemini.ts`) using `@google/genai` 3.9.0.

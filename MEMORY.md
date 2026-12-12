@@ -9,8 +9,8 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | Field | Value |
 |---|---|
 | Project | Arth — "Know what you're signing." |
-| Current phase | **P2 Analysis Core complete (tagged `p2`) + P3a/P3b done; P3c Result UI next** |
-| Last finished phase | P2 |
+| Current phase | **P3 Verdict & Results complete [DEMO CUT LINE] (tagged `p3`) — P4 next** |
+| Last finished phase | P3 |
 | Demo cut line | after P3 |
 | Repo | `https://github.com/manishchandraraturi/arth.git` |
 | Live URL | `<fill in after P0>` |
@@ -24,15 +24,15 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | P0 | Scaffold & Deploy | DONE (code tagged `p0`; Vercel import pending) |
 | P1 | Design System & Landing | DONE (tagged `p1`; screenshots/Lighthouse noted as SPEC GAP) |
 | P2 | Analysis Core | DONE (tagged `p2`) |
-| P3 | Verdict & Results | IN PROGRESS (P3a/P3b done; P3c next) |
+| P3 | Verdict & Results | DONE (tagged `p3` — DEMO CUT LINE) |
 | P4 | Action Features | TODO |
 | P5 | Packs & Extras | TODO |
 | P6 | Hardening & Launch | TODO |
 
 ## 4. Completed / In progress / Remaining
-- Completed: docs pack v1.0; P0–P1 (tagged `p0`, `p1`); P2a–P2c (`src/lib/llm/*`, `src/lib/server/*`, `POST /api/analyze`, `compress-image.ts`, `session.ts`, `UploadBox` wired, `/result` preview — tagged `p2`); P3a rules engine (`src/lib/rules/*`, `i18n.ts` rule/error/disclaimer); P3b `formatINR` + `calc/rental.ts` + full `AnalysisResult` response (45/45 unit tests).
-- In progress: P3 (P3c Result UI next); human Vercel import for P0.
-- Remaining: P3c and P4–P6 in TASKS.md.
+- Completed: docs pack v1.0; P0–P2 (tagged `p0`–`p2`); P3a–P3c (`src/lib/rules/*`, `src/lib/calc/*`, `src/components/result/*`, `/result` page — 49/49 unit tests, tagged `p3`).
+- In progress: Human Vercel import for P0.
+- Remaining: P4–P6 in TASKS.md.
 
 ## 5. Important decisions (see docs/DECISIONS.md for full list)
 Gemini `gemini-3.8-flash` single call; rules engine sets score; no database; 4 MB uploads; sample result from a real run; Next.js 16 on Vercel Hobby.
@@ -55,6 +55,7 @@ None yet.
 2. Who proofreads Hindi and Kannada?
 
 ## 10. Change log (newest first)
+- 2026-12-12 — P3c completed [DEMO CUT LINE]: `VerdictCard`, `KeyTermsCard`, `RedFlagList`, `MissingList`, `CalculatorPanel`, complete `/result` page, `tests/unit/p3c-result-page.test.ts` (49/49 unit tests passing), `CHANGELOG.md` updated, tagged `p3`.
 - 2026-12-12 — P2c + P3a + P3b completed: `compress-image.ts`, `session.ts`, `UploadBox` wired to `/api/analyze`, `/result` preview, `src/lib/rules/*` (`RENT-01`..`RENT-08`, `MISS-01`, `score.ts`), `src/lib/calc/*` (`formatINR`, `rental.ts`), full `AnalysisResult` response, 45/45 unit tests passing, tagged `p2`.
 - 2026-12-12 — P2b completed: `validate-upload.ts` (MIME + magic bytes), `quota.ts` (SHA-256 IP + Upstash/in-memory), `log.ts` (content-free), `POST /api/analyze` (`AnalysisCore`), `p2b-analyze-route.test.ts` (36/36 unit tests passing).
 - 2026-12-12 — P2a completed: `src/lib/llm/schema.ts`, `prompts.ts`, `verify-quotes.ts`, `gemini.ts` (`@google/genai` 3.9.0), `tests/unit/p2a-llm.test.ts` (28/28 unit tests passing).

@@ -80,8 +80,8 @@ Goal: the full core flow works end to end for rental agreements.
 - [x] `calc/format.ts` (`formatINR`), `calc/rental.ts` per ARCHITECTURE §6; unit tests incl. all `exitPenaltyType`s (`src/lib/calc/*.ts`, `tests/unit/p3ab-rules-calc.test.ts`)
 - [x] Route returns full `AnalysisResult` (`rules`, `calculators`, fixed `disclaimer`); update route tests (`src/app/api/analyze/route.ts`, `tests/unit/p2b-analyze-route.test.ts`)
 **Slice P3c — Result page**
-- [ ] VerdictCard, KeyTermsCard, RedFlagList (quote block, not-verified badge), MissingList, CalculatorPanel (slider, default month 4), skeleton/empty/error states; redirect to `/` without a result
-- [ ] Remove the "P2 preview" label/page content
+- [x] VerdictCard, KeyTermsCard, RedFlagList (quote block, not-verified badge), MissingList, CalculatorPanel (slider, default month 4), skeleton/empty/error states; redirect to `/` without a result (`src/components/result/*.tsx`, `src/app/result/page.tsx`, `tests/unit/p3c-result-page.test.ts`)
+- [x] Remove the "P2 preview" label/page content (`src/app/result/page.tsx`)
 **Done when:** `rental-risky` gives score ≥ 60 + walk_away and exit cost month 4 = ₹1,75,000; `rental-fair` gives score ≤ 29 + sign; every flag shows its quote.
 **Checks:** upload both fixtures through the UI; screenshots; share the live URL on a phone (**demo cut line reached**).
 

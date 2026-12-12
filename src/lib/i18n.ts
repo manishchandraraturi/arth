@@ -1,4 +1,4 @@
-import type { DocType, Lang } from './types';
+import type { DocType, Lang, Verdict } from './types';
 import type { ErrorCode } from './errors';
 
 export interface FaqItem {
@@ -557,4 +557,147 @@ export const ANALYSE_STATUS_MESSAGES: Record<Lang, readonly string[]> = {
   en: ['Reading your pages…', 'Finding the clauses…', 'Checking the numbers…'],
   hi: ['आपके पेज पढ़े जा रहे हैं…', 'क्लॉज़ खोजे जा रहे हैं…', 'संख्याएँ जांची जा रही हैं…'],
   kn: ['ನಿಮ್ಮ ಪುಟಗಳನ್ನು ಓದಲಾಗುತ್ತಿದೆ…', 'ನಿಯಮಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…', 'ಸಂಖ್ಯೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…'],
+};
+
+export interface ResultCopy {
+  verdicts: Record<Verdict, string>;
+  notFoundInDoc: string;
+  quoteNotVerified: string;
+  sourceLabel: string;
+  quoteUnavailable: string;
+  analyseAnother: string;
+  goBackToUpload: string;
+  sections: {
+    keyTerms: string;
+    redFlags: string;
+    missing: string;
+    calculator: string;
+    ruleChecks: string;
+  };
+  actions: {
+    readAloud: string;
+    signingCard: string;
+    copyMessage: string;
+    copiedToast: string;
+    addedInPhase4: string;
+  };
+  calculator: {
+    unclear: string;
+    sliderLabel: string;
+    leavingCost: (month: number, amount: string) => string;
+    depositAtRisk: (amount: string) => string;
+  };
+  emptyFlags: string;
+  emptyMissing: string;
+}
+
+export const RESULT_COPY: Record<Lang, ResultCopy> = {
+  en: {
+    verdicts: {
+      sign: 'Sign',
+      negotiate: 'Negotiate',
+      walk_away: 'Walk away',
+    },
+    notFoundInDoc: 'NOT FOUND IN YOUR DOCUMENT',
+    quoteNotVerified: 'QUOTE NOT VERIFIED — CHECK THE ORIGINAL',
+    sourceLabel: 'SOURCE',
+    quoteUnavailable: 'No source quote recorded.',
+    analyseAnother: 'Analyse another',
+    goBackToUpload: 'Go back to upload',
+    sections: {
+      keyTerms: 'Key terms',
+      redFlags: 'What to watch out for',
+      missing: 'Missing from your document',
+      calculator: 'What it costs you',
+      ruleChecks: 'Rule checks',
+    },
+    actions: {
+      readAloud: 'READ ALOUD',
+      signingCard: 'SIGNING CARD',
+      copyMessage: 'COPY MESSAGE',
+      copiedToast: 'Message copied to clipboard.',
+      addedInPhase4: 'Added in Phase 4',
+    },
+    calculator: {
+      unclear: 'Unclear in your document',
+      sliderLabel: 'If you leave in month',
+      leavingCost: (month, amount) =>
+        `Leaving in month ${month} costs ${amount}`,
+      depositAtRisk: (amount) => `Deposit at risk: ${amount}`,
+    },
+    emptyFlags: 'No risky clauses were flagged.',
+    emptyMissing: 'No missing clauses flagged.',
+  },
+  hi: {
+    verdicts: {
+      sign: 'हस्ताक्षर करें',
+      negotiate: 'बातचीत करें',
+      walk_away: 'दूर रहें',
+    },
+    notFoundInDoc: 'आपके दस्तावेज़ में नहीं मिला',
+    quoteNotVerified: 'उद्धरण सत्यापित नहीं — मूल दस्तावेज़ जांचें',
+    sourceLabel: 'स्रोत',
+    quoteUnavailable: 'कोई स्रोत उद्धरण दर्ज नहीं है।',
+    analyseAnother: 'दूसरा दस्तावेज़ जांचें',
+    goBackToUpload: 'अपलोड पर वापस जाएँ',
+    sections: {
+      keyTerms: 'मुख्य शर्तें',
+      redFlags: 'ध्यान देने योग्य बातें',
+      missing: 'आपके दस्तावेज़ में गायब',
+      calculator: 'इसकी असली कीमत',
+      ruleChecks: 'नियम जांच',
+    },
+    actions: {
+      readAloud: 'सुनें',
+      signingCard: 'साइनिंग कार्ड',
+      copyMessage: 'संदेश कॉपी करें',
+      copiedToast: 'संदेश कॉपी हो गया।',
+      addedInPhase4: 'फ़ेज़ 4 में जोड़ा जाएगा',
+    },
+    calculator: {
+      unclear: 'आपके दस्तावेज़ में अस्पष्ट',
+      sliderLabel: 'यदि आप इस महीने छोड़ते हैं',
+      leavingCost: (month, amount) =>
+        `महीने ${month} में छोड़ने की लागत ${amount}`,
+      depositAtRisk: (amount) => `जोखिम में डिपॉज़िट: ${amount}`,
+    },
+    emptyFlags: 'कोई जोखिम भरा क्लॉज़ नहीं मिला।',
+    emptyMissing: 'कोई गायब क्लॉज़ नहीं मिला।',
+  },
+  kn: {
+    verdicts: {
+      sign: 'ಸಹಿ ಮಾಡಿ',
+      negotiate: 'ಮಾತುಕತೆ ನಡೆಸಿ',
+      walk_away: 'ದೂರವಿರಿ',
+    },
+    notFoundInDoc: 'ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲಿ ಕಂಡುಬಂದಿಲ್ಲ',
+    quoteNotVerified: 'ಉಲ್ಲೇಖ ದೃಢೀಕರಿಸಲಾಗಿಲ್ಲ — ಮೂಲ ದಾಖಲೆ ಪರಿಶೀಲಿಸಿ',
+    sourceLabel: 'ಮೂಲ',
+    quoteUnavailable: 'ಯಾವುದೇ ಮೂಲ ಉಲ್ಲೇಖ ದಾಖಲಾಗಿಲ್ಲ.',
+    analyseAnother: 'ಮತ್ತೊಂದು ದಾಖಲೆ ವಿಶ್ಲೇಷಿಸಿ',
+    goBackToUpload: 'ಅಪ್‌ಲೋಡ್‌ಗೆ ಹಿಂತಿರುಗಿ',
+    sections: {
+      keyTerms: 'ಪ್ರಮುಖ ನಿಯಮಗಳು',
+      redFlags: 'ಗಮನಿಸಬೇಕಾದ ಅಂಶಗಳು',
+      missing: 'ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲಿ ಕಾಣೆಯಾಗಿದೆ',
+      calculator: 'ನಿಮಗೆ ತಗಲುವ ವೆಚ್ಚ',
+      ruleChecks: 'ನಿಯಮ ಪರಿಶೀಲನೆಗಳು',
+    },
+    actions: {
+      readAloud: 'ಓದಿ ಕೇಳಿ',
+      signingCard: 'ಸೈನಿಂಗ್ ಕಾರ್ಡ್',
+      copyMessage: 'ಸಂದೇಶ ನಕಲಿಸಿ',
+      copiedToast: 'ಸಂದೇಶವನ್ನು ನಕಲಿಸಲಾಗಿದೆ.',
+      addedInPhase4: 'ಹಂತ 4 ರಲ್ಲಿ ಸೇರಿಸಲಾಗುತ್ತದೆ',
+    },
+    calculator: {
+      unclear: 'ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲಿ ಅಸ್ಪಷ್ಟವಾಗಿದೆ',
+      sliderLabel: 'ನೀವು ಈ ತಿಂಗಳಲ್ಲಿ ಬಿಟ್ಟರೆ',
+      leavingCost: (month, amount) =>
+        `ತಿಂಗಳು ${month} ರಲ್ಲಿ ಬಿಡುವ ವೆಚ್ಚ ${amount}`,
+      depositAtRisk: (amount) => `ಅಪಾಯದಲ್ಲಿರುವ ಠೇವಣಿ: ${amount}`,
+    },
+    emptyFlags: 'ಯಾವುದೇ ಅಪಾಯಕಾರಿ ನಿಯಮಗಳು ಕಂಡುಬಂದಿಲ್ಲ.',
+    emptyMissing: 'ಯಾವುದೇ ಕಾಣೆಯಾದ ನಿಯಮಗಳಿಲ್ಲ.',
+  },
 };
