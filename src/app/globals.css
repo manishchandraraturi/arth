@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* colour: surfaces */
+  --bg: #E4DCCC;
+  --surface: #EFE8DA;
+  --surface-dark: #1C1414;
+  --card-on-dark: #D4C4BC;
+
+  /* colour: text */
+  --ink: #3E2F16;
+  --ink-2: #5F513D;
+  --ink-nav: #493A26;
+  --ink-label: #413322;
+  --on-dark: #E4DBD3;
+  --on-dark-2: #CAC4C1;
+
+  /* colour: accent */
+  --accent: #D46B48;
+  --accent-strong: #F24822;
+  --accent-on-dark: #D64525;
+  --accent-ink: #A8340F;
+
+  /* colour: lines */
+  --grid-line: #D6C9BC;
+  --underline: #5C4F37;
+
+  /* colour: status */
+  --success: #3F7D4E;
+  --warning: #C98A1B;
+  --error: #C4361B;
+
+  /* edge frame */
+  --frame-a: #C40404;
+  --frame-b: #D43404;
+
+  /* shadows / radii */
+  --radius: 0px;
+  --shadow: none;
+
+  /* spacing scale (px) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+  --s9: 112px;
+
+  /* layout */
+  --pad: 24px;
+  --maxw: 1440px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 300ms;
+  --t-slow: 600ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-dark: var(--surface-dark);
+  --color-card-on-dark: var(--card-on-dark);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-nav: var(--ink-nav);
+  --color-ink-label: var(--ink-label);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-2: var(--on-dark-2);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-on-dark: var(--accent-on-dark);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-grid-line: var(--grid-line);
+  --color-underline: var(--underline);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  --color-frame-a: var(--frame-a);
+  --color-frame-b: var(--frame-b);
+
+  --font-sans: var(--font-sans), var(--font-devanagari), var(--font-kannada), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.dots {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(62, 47, 22, 0.18) 1px, transparent 1.2px);
+  background-size: 12px 12px;
+}
+
+.edge-frame {
+  border: 6px solid;
+  border-image: linear-gradient(135deg, var(--frame-a), var(--frame-b)) 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes arth-spin-y {
+  from {
+    transform: perspective(800px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(800px) rotateY(360deg);
+  }
+}
+
+.arth-logo-spin {
+  animation: arth-spin-y 9s linear infinite;
+}
+
+@keyframes arth-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.arth-skeleton-pulse {
+  animation: arth-skeleton-pulse 1.2s var(--ease) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arth-logo-spin,
+  .arth-skeleton-pulse {
+    animation: none;
+  }
 }

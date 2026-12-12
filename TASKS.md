@@ -40,9 +40,9 @@ Goal: empty app builds locally, is on GitHub, and is live on Vercel with a healt
 ## P1 — Design System & Landing
 Goal: the Landing page looks like the references with the Arth logo and a real upload UI shell. No analysis yet.
 **Slice P1a — tokens and UI kit**
-- [ ] `globals.css` tokens from DESIGN §3 via Tailwind `@theme`; `.dots`, `.edge-frame`; fonts via `next/font` (Inter Tight, JetBrains Mono, Noto Devanagari/Kannada)
-- [ ] `ui/`: Button (link/solid/ghost + states), Card, Tag (severity), Field, Modal, Skeleton, Toast
-- [ ] `layout/`: DotTexture, GridFrame, LogoMark (rotating; reduced-motion static), `public/brand/arth-logo.svg`
+- [x] `globals.css` tokens from DESIGN §3 via Tailwind `@theme`; `.dots`, `.edge-frame`; fonts via `next/font` (Inter Tight, JetBrains Mono, Noto Devanagari/Kannada) (`src/app/globals.css`, `src/app/layout.tsx`)
+- [x] `ui/`: Button (link/solid/ghost + states), Card, Tag (severity), Field, Modal, Skeleton, Toast (`src/components/ui/*.tsx`, `tests/unit/p1a-ui-kit.test.ts`)
+- [x] `layout/`: DotTexture, GridFrame, LogoMark (rotating; reduced-motion static), `public/brand/arth-logo.svg` (`src/components/layout/*.tsx`, `tests/unit/p1a-ui-kit.test.ts`)
 **Slice P1b — landing**
 - [ ] `i18n.ts` skeleton with `en/hi/kn` UI strings used on Landing; `LanguageSwitch`
 - [ ] Navbar, Hero (grid per DESIGN §6: label, logo spot, upload spot, scroll down, H1, paragraph), UploadBox (all visual states; file picker + drag-drop + camera input + paste text work locally; "Analyse document" is **disabled with an honest tooltip** until P2), DocTypeChips
