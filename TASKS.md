@@ -1,0 +1,110 @@
+# TASKS.md
+
+> Order: P0 → P1 → P2 → P3 (**demo cut line**) → P4 → P5 → P6. **Start the next phase only when the current phase is complete (all boxes ticked, Definition of Done met) and tested (checks pass).** Each slice = one Antigravity prompt (≈ 1 hour, ≤ 10 files). Estimates assume a fast agent (A-12): total ≈ 8 hours; the product is demoable after P3 (≈ 4.5 hours).
+> After every slice: update this file and `MEMORY.md`. Tick a box only with evidence in the REPORT.
+
+## Global Definition of Done (every phase)
+- [ ] `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build` all pass (raw output in REPORT)
+- [ ] Every ID of the phase is DONE with evidence, or reported as `SPEC GAP` in capitals
+- [ ] Design checklist items for the phase ticked, with screenshots in `evidence/<phase>/`
+- [ ] No fake data in runtime code; no hex in components; no `any`
+- [ ] Committed, pushed, tagged `p<n>`; Vercel deploy builds
+- [ ] `MEMORY.md`, `TASKS.md`, `docs/CHANGELOG.md` updated
+
+| Phase | Name | Depends on | IDs | Est. |
+|---|---|---|---|---|
+| P0 | Scaffold & Deploy | docs pack | — | 30 min |
+| P1 | Design System & Landing | P0 | design | 75 min |
+| P2 | Analysis Core | P1 | F-01, F-02 | 75 min |
+| P3 | Verdict & Results | P2 | F-03, F-04, F-05, F-06, F-07 (rental) | 90 min |
+| P4 | Action Features | P3 | F-08, F-09, F-10, F-11, F-12, F-13, F-14, F-15 | 90 min |
+| P5 | Packs & Extras | P3 (P4 for UI parts) | F-07 (rest), F-16, F-17, F-18, F-19, F-20, F-21 | 75 min |
+| P6 | Hardening & Launch | P5 | all | 60 min |
+
+---
+## P0 — Scaffold & Deploy
+Goal: empty app builds locally, is on GitHub, and is live on Vercel with a health route.
+**Slice P0a — scaffold**
+- [ ] Scaffold Next.js (TypeScript, Tailwind, ESLint, App Router, `src/`, alias `@/*`) in a temp folder, move files into the repo root, keep our `README.md`, `.gitignore`, `.env.example`, docs
+- [ ] Install allowed deps (RULES §3); add scripts `dev build start lint typecheck test eval e2e`; `.nvmrc` = 22; `engines` in package.json
+- [ ] `vitest.config.ts` with path alias; `.prettierrc`, `.editorconfig`
+- [ ] `src/lib/types.ts` (enums, `Facts`, `AnalysisCore`, `AnalysisResult`, constants for tags/missing ids/fact fields from ARCHITECTURE §4), `src/lib/errors.ts` (codes, `Ok/Err`)
+- [ ] `src/lib/env.ts` (zod-parsed env; only place reading `process.env`)
+**Slice P0b — health + deploy**
+- [ ] `/api/health` per API.md §5; hello page with wordmark text "ARTH" and tagline
+- [ ] 1 unit test (`types` parity) passes
+- [ ] Push to GitHub; import in Vercel; set env vars; deploy
+**Done when:** live URL loads; `/api/health` returns `ok:true`; global DoD met.
+**Checks:** `curl <url>/api/health`; screenshot of live page.
+
+## P1 — Design System & Landing
+Goal: the Landing page looks like the references with the Arth logo and a real upload UI shell. No analysis yet.
+**Slice P1a — tokens and UI kit**
+- [ ] `globals.css` tokens from DESIGN §3 via Tailwind `@theme`; `.dots`, `.edge-frame`; fonts via `next/font` (Inter Tight, JetBrains Mono, Noto Devanagari/Kannada)
+- [ ] `ui/`: Button (link/solid/ghost + states), Card, Tag (severity), Field, Modal, Skeleton, Toast
+- [ ] `layout/`: DotTexture, GridFrame, LogoMark (rotating; reduced-motion static), `public/brand/arth-logo.svg`
+**Slice P1b — landing**
+- [ ] `i18n.ts` skeleton with `en/hi/kn` UI strings used on Landing; `LanguageSwitch`
+- [ ] Navbar, Hero (grid per DESIGN §6: label, logo spot, upload spot, scroll down, H1, paragraph), UploadBox (all visual states; file picker + drag-drop + camera input + paste text work locally; "Analyse document" is **disabled with an honest tooltip** until P2), DocTypeChips
+- [ ] HowItWorks (dark, edge frame), Faq (with disclaimer + honest privacy answer), Footer, `/privacy`, `not-found`
+**Slice P1c — responsive + fidelity**
+- [ ] Screenshots at 375, 768, 1280, 1440 vs `docs/reference/ref-1`, `ref-2`
+- [ ] Tick every item in DESIGN §14 that applies
+**Done when:** landing matches references; keyboard-only use of UploadBox works; no horizontal scroll at 375.
+**Checks:** `grep -rE "#[0-9a-fA-F]{3,6}" src/components` empty; Lighthouse accessibility ≥ 90 (note score).
+
+## P2 — Analysis Core (F-01, F-02)
+Goal: a real document goes in, validated structured data comes out.
+**Slice P2a — LLM module**
+- [ ] Read current `@google/genai` docs; record call shape in MEMORY.md §7
+- [ ] `llm/schema.ts` (zod `ModelOutput` + response schema), `llm/prompts.ts` (exact text from API.md §6, filled from `types.ts` constants), `llm/gemini.ts` (`analyzeDocument`, retry rules, error mapping)
+- [ ] `llm/verify-quotes.ts` per API.md §8
+- [ ] Unit tests: schema accept/reject, unknown tag/missing id dropped, quote verification cases, error mapping (quota → `LLM_QUOTA`)
+**Slice P2b — route**
+- [ ] `server/validate-upload.ts`, `server/quota.ts` (in-memory + optional Upstash), `server/log.ts` (no content fields)
+- [ ] `/api/analyze` returns `AnalysisCore` (API.md §2 phase note); `maxDuration = 120`; `NOT_CONFIGURED` when no key
+- [ ] Unit/route tests (mocked wrapper): success, each error code, injection text does not change output shape
+**Slice P2c — client wiring**
+- [ ] `client/compress-image.ts` (1800 px, JPEG 0.82), `client/session.ts` (`arth:result:v1`, content-hash cache)
+- [ ] UploadBox "Analyse document" enabled: calls the route, shows cycling status text (no percentages), maps all error codes to friendly messages + "Try a sample" placeholder hidden until P5
+- [ ] Temporary `/result` page (label "P2 preview") showing docType, summary, clause count, extracted-text length from the real response
+**Done when:** a real PDF and a real phone photo each return a valid `AnalysisCore`; missing key shows the honest message.
+**Checks:** upload the two fixtures as pasted text; upload one real photo; screenshot the preview; remove the key and confirm `NOT_CONFIGURED`.
+
+## P3 — Verdict & Results (F-03…F-07 rental) — DEMO CUT LINE
+Goal: the full core flow works end to end for rental agreements.
+**Slice P3a — rules**
+- [ ] `rules/` (rental, other, MISS-01, `score.ts`) exactly per ARCHITECTURE §5; rule messages in `i18n.ts` (en/hi/kn)
+- [ ] Unit tests: every RENT rule at below/at/above each threshold; null inputs; cap 100; verdict boundaries 29/30/59/60
+**Slice P3b — calculators + full result**
+- [ ] `calc/format.ts` (`formatINR`), `calc/rental.ts` per ARCHITECTURE §6; unit tests incl. all `exitPenaltyType`s
+- [ ] Route returns full `AnalysisResult` (`rules`, `calculators`, fixed `disclaimer`); update route tests
+**Slice P3c — Result page**
+- [ ] VerdictCard, KeyTermsCard, RedFlagList (quote block, not-verified badge), MissingList, CalculatorPanel (slider, default month 4), skeleton/empty/error states; redirect to `/` without a result
+- [ ] Remove the "P2 preview" label/page content
+**Done when:** `rental-risky` gives score ≥ 60 + walk_away and exit cost month 4 = ₹1,75,000; `rental-fair` gives score ≤ 29 + sign; every flag shows its quote.
+**Checks:** upload both fixtures through the UI; screenshots; share the live URL on a phone (**demo cut line reached**).
+
+## P4 — Action Features (F-08…F-15)
+**Slice P4a — messages and dates:** [ ] NegotiationCard (copy + WhatsApp link), QuestionsCard, DatesCard + `client/ics.ts` (user ticks each date before download; unit-test ICS output)
+**Slice P4b — language:** [ ] `/api/translate` + `translateResult()`, length/id check → `LLM_BAD_OUTPUT`, LanguageSwitch wired (UI via `i18n.ts`, content via translate), `arth:lang` persisted; route tests
+**Slice P4c — listen and understand:** [ ] `client/tts.ts` + ReadAloudButton (voice detection, honest message), GlossaryText popovers, DocumentView with highlights and "Show in document" scrolling
+**Slice P4d — share:** [ ] SigningCard (1080×1350, no names/quotes) + `client/share-card.ts` (`html-to-image`, Web Share if available else download)
+**Done when:** each feature works on the risky fixture in English and Kannada (or honest voice message).
+**Checks:** open the `.ics` in a calendar; download the card PNG and inspect it; keyboard-only run of Result page.
+
+## P5 — Packs & Extras (F-07 rest, F-16…F-21)
+**Slice P5a — packs:** [ ] `rules/job|loan|insurance|tnc.ts`, `calc/loan|job|subscription.ts`, ScamSignalsCard, KeyTerms per docType; unit tests for every rule ID and calculator (use the EMI known value in TESTING §2)
+**Slice P5b — compare:** [ ] `/compare`, CompareTable (same docType only, clear message otherwise), `arth:compare:v1`
+**Slice P5c — counters and feedback:** [ ] `server/stats.ts`, `/api/stats`, StatsBar (hidden when not configured), `/api/feedback` (honeypot, rate limit), FeedbackModal per DESIGN §9
+**Slice P5d — sample:** [ ] `scripts/capture-sample.ts` runs the real pipeline on `tests/fixtures/rental-risky.txt` and writes `public/samples/rental-sample.result.json` with `isSample:true` (never hand-edited); "Try a sample" button on Landing and in error states
+**Done when:** a job offer shows scam signals and guaranteed-vs-at-risk pay; a loan shows EMI/total interest/prepayment charge; two rentals compare; sample works with the key removed.
+
+## P6 — Hardening & Launch
+**Slice P6a — evaluation:** [ ] `tests/eval/run-eval.ts` and fixtures per TESTING §3; `npm run eval` passes twice; fix prompt/rules (not tests) until it does; save `evidence/P6/eval.txt`
+**Slice P6b — quality and security:** [ ] mobile + accessibility pass (DESIGN §11); security tests (SECURITY §10); security headers; `npm audit --omit=dev`; secret scan (`grep` key pattern in repo and `.next`); final `/privacy` text per SECURITY §1
+**Slice P6c — launch:** [ ] Playwright smoke at 375 px (route stubbed with the sample); README finalised; CHANGELOG entries for P0-P6; MEMORY.md final; production deploy; smoke test (DEPLOYMENT §8); rehearse the 3-minute demo (README §6)
+**Done when:** TESTING §4 manual checklist passed; live URL works on a phone over mobile data.
+
+## Cut rules
+If time runs out, cut in this order and report each cut ID as `SPEC GAP`: P6 polish → F-19 → F-18 → F-17 → F-14 → F-15 → F-13 → F-12 → F-11. Never cut P0-P3 items, the disclaimer, quote verification, or the honest privacy text.
