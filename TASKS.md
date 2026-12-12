@@ -25,11 +25,11 @@
 ## P0 — Scaffold & Deploy
 Goal: empty app builds locally, is on GitHub, and is live on Vercel with a health route.
 **Slice P0a — scaffold**
-- [ ] Scaffold Next.js (TypeScript, Tailwind, ESLint, App Router, `src/`, alias `@/*`) in a temp folder, move files into the repo root, keep our `README.md`, `.gitignore`, `.env.example`, docs
-- [ ] Install allowed deps (RULES §3); add scripts `dev build start lint typecheck test eval e2e`; `.nvmrc` = 22; `engines` in package.json
-- [ ] `vitest.config.ts` with path alias; `.prettierrc`, `.editorconfig`
-- [ ] `src/lib/types.ts` (enums, `Facts`, `AnalysisCore`, `AnalysisResult`, constants for tags/missing ids/fact fields from ARCHITECTURE §4), `src/lib/errors.ts` (codes, `Ok/Err`)
-- [ ] `src/lib/env.ts` (zod-parsed env; only place reading `process.env`)
+- [x] Scaffold Next.js (TypeScript, Tailwind, ESLint, App Router, `src/`, alias `@/*`) in a temp folder, move files into the repo root, keep our `README.md`, `.gitignore`, `.env.example`, docs (`package.json`, `tsconfig.json`, `next.config.ts`, `src/app/`)
+- [x] Install allowed deps (RULES §3); add scripts `dev build start lint typecheck test eval e2e`; `.nvmrc` = 22; `engines` in package.json (`package.json`, `package-lock.json`, `.nvmrc`)
+- [x] `vitest.config.ts` with path alias; `.prettierrc`, `.editorconfig`
+- [x] `src/lib/types.ts` (enums, `Facts`, `AnalysisCore`, `AnalysisResult`, constants for tags/missing ids/fact fields from ARCHITECTURE §4), `src/lib/errors.ts` (codes, `Ok/Err`) — verified by `tests/unit/p0a-scaffold.test.ts`
+- [x] `src/lib/env.ts` (zod-parsed env; only place reading `process.env`) — verified by `tests/unit/p0a-scaffold.test.ts`
 **Slice P0b — health + deploy**
 - [ ] `/api/health` per API.md §5; hello page with wordmark text "ARTH" and tagline
 - [ ] 1 unit test (`types` parity) passes

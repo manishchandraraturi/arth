@@ -9,10 +9,10 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | Field | Value |
 |---|---|
 | Project | Arth — "Know what you're signing." |
-| Current phase | **P0 Scaffold & Deploy (not started)** |
+| Current phase | **P0 Scaffold & Deploy (P0a done, P0b next)** |
 | Last finished phase | none |
 | Demo cut line | after P3 |
-| Repo | `https://github.com/<fill in>/Arth` |
+| Repo | `https://github.com/manishchandraraturi/arth.git` |
 | Live URL | `<fill in after P0>` |
 | Gemini key configured (local / Vercel) | no / no |
 | Upstash configured | no |
@@ -21,7 +21,7 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 ## 3. Phase board
 | Phase | Name | Status |
 |---|---|---|
-| P0 | Scaffold & Deploy | TODO |
+| P0 | Scaffold & Deploy | IN PROGRESS (P0a done) |
 | P1 | Design System & Landing | TODO |
 | P2 | Analysis Core | TODO |
 | P3 | Verdict & Results | TODO |
@@ -30,9 +30,9 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | P6 | Hardening & Launch | TODO |
 
 ## 4. Completed / In progress / Remaining
-- Completed: nothing yet (docs pack only).
-- In progress: nothing.
-- Remaining: everything in TASKS.md.
+- Completed: docs pack v1.0; P0a scaffold (Next.js 16.5.1, Tailwind v4, TypeScript, Vitest, allowed deps, `src/lib/types.ts`, `src/lib/errors.ts`, `src/lib/env.ts`, `tests/unit/p0a-scaffold.test.ts`).
+- In progress: P0 (P0b health + deploy next).
+- Remaining: P0b and P1–P6 in TASKS.md.
 
 ## 5. Important decisions (see docs/DECISIONS.md for full list)
 Gemini `gemini-3.8-flash` single call; rules engine sets score; no database; 4 MB uploads; sample result from a real run; Next.js 16 on Vercel Hobby.
@@ -55,4 +55,5 @@ None yet.
 2. Who proofreads Hindi and Kannada?
 
 ## 10. Change log (newest first)
+- 2026-12-12 — P0a scaffold completed: Next.js 16.5.1 + Tailwind v4 + TypeScript, allowed deps, Vitest/Prettier/EditorConfig, core `types.ts`/`errors.ts`/`env.ts`, 6 unit tests passing.
 - 2026-12-12 — Docs pack v1.0 created. No code.
