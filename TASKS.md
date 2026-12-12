@@ -56,10 +56,10 @@ Goal: the Landing page looks like the references with the Arth logo and a real u
 ## P2 — Analysis Core (F-01, F-02)
 Goal: a real document goes in, validated structured data comes out.
 **Slice P2a — LLM module**
-- [ ] Read current `@google/genai` docs; record call shape in MEMORY.md §7
-- [ ] `llm/schema.ts` (zod `ModelOutput` + response schema), `llm/prompts.ts` (exact text from API.md §6, filled from `types.ts` constants), `llm/gemini.ts` (`analyzeDocument`, retry rules, error mapping)
-- [ ] `llm/verify-quotes.ts` per API.md §8
-- [ ] Unit tests: schema accept/reject, unknown tag/missing id dropped, quote verification cases, error mapping (quota → `LLM_QUOTA`)
+- [x] Read current `@google/genai` docs; record call shape in MEMORY.md §7 (`node_modules/@google/genai/dist/genai.d.ts`, `MEMORY.md` §7)
+- [x] `llm/schema.ts` (zod `ModelOutput` + response schema), `llm/prompts.ts` (exact text from API.md §6, filled from `types.ts` constants), `llm/gemini.ts` (`analyzeDocument`, retry rules, error mapping)
+- [x] `llm/verify-quotes.ts` per API.md §8
+- [x] Unit tests: schema accept/reject, unknown tag/missing id dropped, quote verification cases, error mapping (quota → `LLM_QUOTA`) (`tests/unit/p2a-llm.test.ts` 9/9)
 **Slice P2b — route**
 - [ ] `server/validate-upload.ts`, `server/quota.ts` (in-memory + optional Upstash), `server/log.ts` (no content fields)
 - [ ] `/api/analyze` returns `AnalysisCore` (API.md §2 phase note); `maxDuration = 120`; `NOT_CONFIGURED` when no key

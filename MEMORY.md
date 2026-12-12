@@ -9,7 +9,7 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | Field | Value |
 |---|---|
 | Project | Arth — "Know what you're signing." |
-| Current phase | **P1 Design System & Landing — code complete (P2 next)** |
+| Current phase | **P2 Analysis Core (P2a done, P2b next)** |
 | Last finished phase | P1 |
 | Demo cut line | after P3 |
 | Repo | `https://github.com/manishchandraraturi/arth.git` |
@@ -23,16 +23,16 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 |---|---|---|
 | P0 | Scaffold & Deploy | DONE (code tagged `p0`; Vercel import pending) |
 | P1 | Design System & Landing | DONE (tagged `p1`; screenshots/Lighthouse noted as SPEC GAP) |
-| P2 | Analysis Core | TODO |
+| P2 | Analysis Core | IN PROGRESS (P2a done) |
 | P3 | Verdict & Results | TODO |
 | P4 | Action Features | TODO |
 | P5 | Packs & Extras | TODO |
 | P6 | Hardening & Launch | TODO |
 
 ## 4. Completed / In progress / Remaining
-- Completed: docs pack v1.0; P0a scaffold; P0b `/api/health` + P0 hello page; P1a tokens/UI kit; P1b `i18n.ts`, `LanguageSwitch`, `Navbar`, `Hero`, `UploadBox`, `DocTypeChips`, `HowItWorks`, `Faq`, `Footer`, `/privacy`, `not-found` (19/19 unit tests); P1c checks & tag `p1`.
-- In progress: Human Vercel import for P0.
-- Remaining: P2–P6 in TASKS.md.
+- Completed: docs pack v1.0; P0a scaffold; P0b `/api/health` + P0 hello page; P1a tokens/UI kit; P1b Landing + `/privacy` + `not-found`; P1c checks & tag `p1`; P2a `src/lib/llm/*` (`schema.ts`, `prompts.ts`, `verify-quotes.ts`, `gemini.ts`) + `tests/unit/p2a-llm.test.ts` (28/28 unit tests).
+- In progress: P2 (P2b `/api/analyze` route next); human Vercel import for P0.
+- Remaining: P2b–P2c and P3–P6 in TASKS.md.
 
 ## 5. Important decisions (see docs/DECISIONS.md for full list)
 Gemini `gemini-3.8-flash` single call; rules engine sets score; no database; 4 MB uploads; sample result from a real run; Next.js 16 on Vercel Hobby.
@@ -43,7 +43,7 @@ None yet.
 ## 7. External facts the agent looked up (endpoint/limit/SDK call shapes, with source and date)
 | Fact | Value | Source | Date |
 |---|---|---|---|
-| Next.js 16.5.1 `cacheComponents` + route handlers | `export const runtime = 'nodejs'` is incompatible with `cacheComponents: true`; Node.js is default and `await connection()` from `'next/server'` marks `GET` routes dynamic | `next build` compiler error + route table | 2026-12-12 |
+| `@google/genai` 3.9.0 call shape | `new GoogleGenAI({ apiKey })` → `ai.models.generateContent({ model, contents: parts, config: { systemInstruction, temperature: 0.2, responseMimeType: 'application/json', responseJsonSchema } })`; parts use `{ text }` or `{ inlineData: { data: base64, mimeType } }`; response text at `response.text` | `node_modules/@google/genai/dist/genai.d.ts` | 2026-12-12 |
 
 ## 8. SPEC GAP log
 | ID | What | Why | Date |
@@ -55,6 +55,7 @@ None yet.
 2. Who proofreads Hindi and Kannada?
 
 ## 10. Change log (newest first)
+- 2026-12-12 — P2a completed: `src/lib/llm/schema.ts`, `prompts.ts`, `verify-quotes.ts`, `gemini.ts` (`@google/genai` 3.9.0), `tests/unit/p2a-llm.test.ts` (28/28 unit tests passing).
 - 2026-12-12 — P1c completed: `lint`/`typecheck`/`test` (19/19)/`build` pass, `CHANGELOG.md` updated, tagged `p1` (headless screenshot/Lighthouse blocked by Windows GPU sandbox; logged as SPEC GAP).
 - 2026-12-12 — P1b completed: `i18n.ts` (`en`/`hi`/`kn`), `LanguageSwitch`, `Navbar`, `Hero`, `UploadBox` (local validation + disabled Analyse button), `DocTypeChips`, `HowItWorks`, `Faq`, `Footer`, `/privacy`, `not-found`, 19/19 unit tests passing.
 - 2026-12-12 — P1a completed: `globals.css` `@theme` tokens, `.dots`, `.edge-frame`, `next/font` fonts in `layout.tsx`, `ui/` (`Button`, `Card`, `Tag`, `Field`, `Modal`, `Skeleton`, `Toast`), `layout/` (`DotTexture`, `GridFrame`, `LogoMark`), 13/13 unit tests passing.
