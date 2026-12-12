@@ -9,8 +9,8 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | Field | Value |
 |---|---|
 | Project | Arth — "Know what you're signing." |
-| Current phase | **P1 Design System & Landing (P1b done, P1c next)** |
-| Last finished phase | P0 |
+| Current phase | **P1 Design System & Landing — code complete (P2 next)** |
+| Last finished phase | P1 |
 | Demo cut line | after P3 |
 | Repo | `https://github.com/manishchandraraturi/arth.git` |
 | Live URL | `<fill in after P0>` |
@@ -22,7 +22,7 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | Phase | Name | Status |
 |---|---|---|
 | P0 | Scaffold & Deploy | DONE (code tagged `p0`; Vercel import pending) |
-| P1 | Design System & Landing | IN PROGRESS (P1b done) |
+| P1 | Design System & Landing | DONE (tagged `p1`; screenshots/Lighthouse noted as SPEC GAP) |
 | P2 | Analysis Core | TODO |
 | P3 | Verdict & Results | TODO |
 | P4 | Action Features | TODO |
@@ -30,9 +30,9 @@ After every slice: update §2, §3, §6 and the log. After every phase: also add
 | P6 | Hardening & Launch | TODO |
 
 ## 4. Completed / In progress / Remaining
-- Completed: docs pack v1.0; P0a scaffold; P0b `/api/health` + P0 hello page; P1a tokens/UI kit; P1b `i18n.ts`, `LanguageSwitch`, `Navbar`, `Hero`, `UploadBox`, `DocTypeChips`, `HowItWorks`, `Faq`, `Footer`, `/privacy`, `not-found` + `tests/unit/p1b-landing.test.ts` (19/19 unit tests).
-- In progress: P1 (P1c responsive + fidelity next); human Vercel import for P0.
-- Remaining: P1c and P2–P6 in TASKS.md.
+- Completed: docs pack v1.0; P0a scaffold; P0b `/api/health` + P0 hello page; P1a tokens/UI kit; P1b `i18n.ts`, `LanguageSwitch`, `Navbar`, `Hero`, `UploadBox`, `DocTypeChips`, `HowItWorks`, `Faq`, `Footer`, `/privacy`, `not-found` (19/19 unit tests); P1c checks & tag `p1`.
+- In progress: Human Vercel import for P0.
+- Remaining: P2–P6 in TASKS.md.
 
 ## 5. Important decisions (see docs/DECISIONS.md for full list)
 Gemini `gemini-3.8-flash` single call; rules engine sets score; no database; 4 MB uploads; sample result from a real run; Next.js 16 on Vercel Hobby.
@@ -55,6 +55,7 @@ None yet.
 2. Who proofreads Hindi and Kannada?
 
 ## 10. Change log (newest first)
+- 2026-12-12 — P1c completed: `lint`/`typecheck`/`test` (19/19)/`build` pass, `CHANGELOG.md` updated, tagged `p1` (headless screenshot/Lighthouse blocked by Windows GPU sandbox; logged as SPEC GAP).
 - 2026-12-12 — P1b completed: `i18n.ts` (`en`/`hi`/`kn`), `LanguageSwitch`, `Navbar`, `Hero`, `UploadBox` (local validation + disabled Analyse button), `DocTypeChips`, `HowItWorks`, `Faq`, `Footer`, `/privacy`, `not-found`, 19/19 unit tests passing.
 - 2026-12-12 — P1a completed: `globals.css` `@theme` tokens, `.dots`, `.edge-frame`, `next/font` fonts in `layout.tsx`, `ui/` (`Button`, `Card`, `Tag`, `Field`, `Modal`, `Skeleton`, `Toast`), `layout/` (`DotTexture`, `GridFrame`, `LogoMark`), 13/13 unit tests passing.
 - 2026-12-12 — P0b completed: `/api/health` (dynamic, `Cache-Control: no-store`), minimal P0 hello page, `p0b-health.test.ts` (8/8 tests passing), `CHANGELOG.md` updated, tagged `p0`.

@@ -48,8 +48,8 @@ Goal: the Landing page looks like the references with the Arth logo and a real u
 - [x] Navbar, Hero (grid per DESIGN §6: label, logo spot, upload spot, scroll down, H1, paragraph), UploadBox (all visual states; file picker + drag-drop + camera input + paste text work locally; "Analyse document" is **disabled with an honest tooltip** until P2), DocTypeChips (`src/components/landing/Hero.tsx`, `UploadBox.tsx`, `DocTypeChips.tsx`, `tests/unit/p1b-landing.test.ts`)
 - [x] HowItWorks (dark, edge frame), Faq (with disclaimer + honest privacy answer), Footer, `/privacy`, `not-found` (`src/components/landing/HowItWorks.tsx`, `Faq.tsx`, `src/components/layout/Footer.tsx`, `src/app/privacy/page.tsx`, `src/app/not-found.tsx`)
 **Slice P1c — responsive + fidelity**
-- [ ] Screenshots at 375, 768, 1280, 1440 vs `docs/reference/ref-1`, `ref-2`
-- [ ] Tick every item in DESIGN §14 that applies
+- [ ] Screenshots at 375, 768, 1280, 1440 vs `docs/reference/ref-1`, `ref-2` (SPEC GAP: headless Chrome/Edge GPU sandbox blocked screenshot capture in this environment)
+- [ ] Tick every item in DESIGN §14 that applies (zero hex in `src/components` verified by `tests/unit/p1b-landing.test.ts`; visual screenshot items pending manual browser check)
 **Done when:** landing matches references; keyboard-only use of UploadBox works; no horizontal scroll at 375.
 **Checks:** `grep -rE "#[0-9a-fA-F]{3,6}" src/components` empty; Lighthouse accessibility ≥ 90 (note score).
 

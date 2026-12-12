@@ -19,6 +19,17 @@
 - lint/typecheck/test/build: PASS (counts), screenshots in evidence/Pn/
 ```
 
+## [Phase P1 — Design System & Landing] — 2026-12-12 — tag p1
+### Added
+- `src/app/globals.css` `@theme` design tokens, `.dots`, `.edge-frame`, `.tabular-nums`, and `prefers-reduced-motion` rules; `next/font/google` fonts (`Inter_Tight`, `JetBrains_Mono`, `Noto_Sans_Devanagari`, `Noto_Sans_Kannada`) in `src/app/layout.tsx`.
+- `src/components/ui/*` (`Button`, `Card`, `Tag`, `Field`, `Modal`, `Skeleton`, `Toast`) and `src/components/layout/*` (`DotTexture`, `GridFrame`, `LogoMark`, `LanguageSwitch`, `Navbar`, `Footer`).
+- `src/lib/i18n.ts` (`en`/`hi`/`kn` copy), `src/components/landing/*` (`Hero`, `UploadBox`, `DocTypeChips`, `HowItWorks`, `Faq`), `src/app/page.tsx`, `src/app/privacy/page.tsx`, `src/app/not-found.tsx`.
+- Unit tests `tests/unit/p1a-ui-kit.test.ts` (5 tests) and `tests/unit/p1b-landing.test.ts` (6 tests), including zero-hex-in-components check.
+### Known issues
+- Headless Chrome/Edge screenshot capture and Lighthouse CLI could not run in this sandboxed Windows environment (logged as SPEC GAP).
+### Evidence
+- lint/typecheck/test/build: PASS (19/19 unit tests across 4 files).
+
 ## [Phase P0 — Scaffold & Deploy] — 2026-12-12 — tag p0
 ### Added
 - Next.js 16.5.1 (App Router, TypeScript strict, Tailwind v4) scaffold, allowed dependencies (`@google/genai`, `zod`, `html-to-image`, `ics`, `@upstash/redis`, `vitest`, `tsx`, `prettier`), `.nvmrc`, `.prettierrc`, `.editorconfig`, `vitest.config.ts`.
