@@ -31,9 +31,9 @@ Goal: empty app builds locally, is on GitHub, and is live on Vercel with a healt
 - [x] `src/lib/types.ts` (enums, `Facts`, `AnalysisCore`, `AnalysisResult`, constants for tags/missing ids/fact fields from ARCHITECTURE §4), `src/lib/errors.ts` (codes, `Ok/Err`) — verified by `tests/unit/p0a-scaffold.test.ts`
 - [x] `src/lib/env.ts` (zod-parsed env; only place reading `process.env`) — verified by `tests/unit/p0a-scaffold.test.ts`
 **Slice P0b — health + deploy**
-- [ ] `/api/health` per API.md §5; hello page with wordmark text "ARTH" and tagline
-- [ ] 1 unit test (`types` parity) passes
-- [ ] Push to GitHub; import in Vercel; set env vars; deploy
+- [x] `/api/health` per API.md §5; hello page with wordmark text "ARTH" and tagline (`src/app/api/health/route.ts`, `src/app/page.tsx`)
+- [x] 1 unit test (`types` parity) passes (`tests/unit/p0a-scaffold.test.ts` 6/6 + `tests/unit/p0b-health.test.ts` 2/2 = 8/8)
+- [ ] Push to GitHub; import in Vercel; set env vars; deploy (pushed & tagged `p0` on GitHub; awaiting human Vercel import)
 **Done when:** live URL loads; `/api/health` returns `ok:true`; global DoD met.
 **Checks:** `curl <url>/api/health`; screenshot of live page.
 
